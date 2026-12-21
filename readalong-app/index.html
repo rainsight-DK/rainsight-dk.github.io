@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ReadAlong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..700&family=Nunito+Sans:opsz,wght@6..12,400..1000&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    color-scheme: light dark;
+    --bg:#e3ede9; --surface:#fffdf4; --surface2:#eef4ef; --text:#14323a; --dim:#52707a;
+    --border:#c3d5cd; --accent:#e79a26; --accent-strong:#a86406; --on-accent:#2a1a02;
+    --teal:#0e2a30; --teal-soft:#d4e6e0; --paper:#fffdf4; --paper-text:#22333b; --paper-dim:#6b7d84;
+    --mint:#176b50; --mint-bg:#cfeadd; --coral:#b93610; --coral-bg:#fbe0d3; --amber-bg:#fbe8c4;
+    --shadow:0 18px 44px rgba(4,20,25,.20);
+    --serif:"Literata",Georgia,"Times New Roman",serif;
+    --sans:"Nunito Sans",ui-rounded,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a222a; --surface:#11303a; --surface2:#163c48; --text:#f1e8d5; --dim:#a3bcc1;
+      --border:#24505f; --accent:#f2a93b; --accent-strong:#f2a93b; --teal:#071a20; --teal-soft:#163c48;
+      --paper:#fdf6e3; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; font-family:var(--sans); background:var(--bg); color:var(--text); font-size:17px; line-height:1.5; }
+  .wrap{ max-width:880px; margin:0 auto; padding:28px 18px 72px; }
+  h1{ font-family:var(--serif); font-size:clamp(2rem,6vw,3.1rem); line-height:1.12; margin:6px 0 12px; font-weight:700; letter-spacing:-.01em; }
+  h1 .hl{ box-shadow:inset 0 -.32em 0 var(--amber-bg); }
+  @media (prefers-color-scheme: dark){ h1 .hl{ box-shadow:inset 0 -.32em 0 rgba(242,169,59,.35);} }
+  h2{ font-family:var(--serif); font-size:1.55rem; margin:0 0 8px; }
+  h3{ font-size:1.02rem; margin:0 0 6px; }
+  p{ margin:0 0 12px; }
+  .lede{ font-size:1.12rem; color:var(--dim); max-width:38em; }
+  .lantern{ width:52px;height:52px;border-radius:16px;background:var(--teal);display:grid;place-items:center;color:var(--accent);margin-bottom:18px; }
+  .lantern svg{ width:30px;height:30px; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-top:22px; box-shadow:0 6px 22px rgba(4,20,25,.07); }
+  .tabs{ display:flex; gap:6px; flex-wrap:wrap; background:var(--surface2); border:1px solid var(--border); border-radius:14px; padding:5px; margin-bottom:18px; }
+  .tab{ flex:1 1 auto; border:0; background:transparent; color:var(--dim); font:inherit; font-weight:800; font-size:.95rem; padding:9px 10px; border-radius:10px; cursor:pointer; min-height:42px; }
+  .tab[aria-selected="true"]{ background:var(--teal); color:#f7ead0; }
+  label.field{ display:block; font-weight:800; font-size:.92rem; margin:14px 0 6px; }
+  label.field:first-child{ margin-top:0; }
+  input[type="text"], input[type="url"], textarea, select{
+    width:100%; font:inherit; color:var(--text); background:var(--surface2);
+    border:1.5px solid var(--border); border-radius:12px; padding:11px 13px;
+  }
+  textarea{ min-height:170px; resize:vertical; font-family:var(--serif); font-size:1.05rem; line-height:1.6; }
+  input:focus, textarea:focus, select:focus{ outline:3px solid var(--amber-bg); border-color:var(--accent); }
+  .hint{ font-size:.9rem; color:var(--dim); margin-top:7px; }
+  .btn{ font:inherit; font-weight:900; border:0; border-radius:999px; padding:12px 22px; cursor:pointer; display:inline-flex; align-items:center; gap:9px; justify-content:center; min-height:48px; font-size:1rem; }
+  .btn svg{ width:20px;height:20px;flex:none; }
+  .btn-primary{ background:var(--accent); color:var(--on-accent); }
+  .btn-primary:hover{ filter:brightness(1.05); }
+  .btn-primary:disabled{ opacity:.42; cursor:default; }
+  .btn-teal{ background:var(--teal); color:#f7ead0; }
+  .btn-ghost{ background:transparent; color:var(--text); border:1.5px solid var(--border); }
+  .btn-ghost:hover{ border-color:var(--accent); }
+  .btn-small{ padding:8px 16px; min-height:42px; font-size:.93rem; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .drop{ border:2px dashed var(--border); border-radius:16px; padding:30px 18px; text-align:center; background:var(--surface2); cursor:pointer; }
+  .drop:hover,.drop.over{ border-color:var(--accent); background:var(--amber-bg); color:#22333b; }
+  .drop strong{ display:block; font-size:1.08rem; margin-bottom:4px; }
+  .drop span{ color:var(--dim); font-size:.92rem; }
+  .drop.over span{ color:#5a6b72; }
+  .seg{ display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button{ flex:1 1 130px; font:inherit; text-align:left; background:var(--surface2); color:var(--text); border:1.5px solid var(--border); border-radius:14px; padding:11px 14px; cursor:pointer; min-height:56px; }
+  .seg button b{ display:block; font-size:1rem; }
+  .seg button span{ font-size:.85rem; color:var(--dim); }
+  .seg button[aria-pressed="true"]{ border-color:var(--accent); background:var(--amber-bg); color:#22333b; }
+  .seg button[aria-pressed="true"] span{ color:#5f5540; }
+  .preview{ display:none; margin-top:20px; border-top:1px solid var(--border); padding-top:18px; }
+  .preview.show{ display:block; }
+  .preview .meta{ display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+  .chip{ background:var(--teal-soft); color:var(--text); border-radius:999px; padding:4px 13px; font-size:.88rem; font-weight:800; }
+  .preview .first{ font-family:var(--serif); font-size:1.05rem; line-height:1.65; color:var(--dim); border-left:3px solid var(--accent); padding-left:14px; margin:0 0 18px; }
+  .status{ font-size:.95rem; margin-top:12px; display:none; border-radius:12px; padding:11px 14px; }
+  .status.show{ display:block; }
+  .status.err{ background:var(--coral-bg); color:#6d2105; }
+  .status.ok{ background:var(--mint-bg); color:#0d4a36; }
+  .status.work{ background:var(--amber-bg); color:#5c3d05; }
+  .how{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:26px; border-top:1px solid var(--border); }
+  .how div{ padding:18px 18px 4px 0; }
+  .how .n{ font-family:var(--serif); font-size:1.7rem; color:var(--accent-strong); font-weight:700; line-height:1; }
+  .how h3{ margin:8px 0 4px; }
+  .how p{ font-size:.93rem; color:var(--dim); }
+  @media (max-width:640px){ .how{ grid-template-columns:1fr; } .how div{ padding-right:0; } }
+  .mic-note{ display:flex; gap:10px; align-items:flex-start; margin-top:22px; font-size:.95rem; color:var(--dim); }
+  .mic-note .dot{ width:11px;height:11px;border-radius:50%;background:var(--mint);flex:none;margin-top:7px; }
+  .mic-note .dot.no{ background:var(--coral); }
+  .foot-note{ margin-top:26px; font-size:.92rem; color:var(--dim); }
+
+  /* ---------- reader ---------- */
+  .toolbar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .toolbar .spacer{ flex:1; }
+  .book-title{ font-family:var(--serif); font-size:clamp(1.4rem,4.5vw,1.9rem); font-weight:700; line-height:1.2; margin:0; }
+  .progress-line{ display:flex; gap:12px; align-items:center; margin:12px 0 6px; font-size:.92rem; font-weight:800; color:var(--dim); flex-wrap:wrap; }
+  .bar{ flex:1 1 140px; height:9px; border-radius:99px; background:var(--teal-soft); overflow:hidden; }
+  .bar i{ display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .35s ease; }
+  .jump{ display:flex; gap:8px; align-items:center; margin:10px 0 16px; flex-wrap:wrap; }
+  .jump select{ flex:1 1 180px; width:auto; min-width:0; max-width:100%; padding:8px 12px; font-size:.95rem; text-overflow:ellipsis; }
+  .icon-btn{ width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;font:inherit;font-weight:900; }
+  .icon-btn:disabled{ opacity:.35; cursor:default; }
+  .icon-btn svg{ width:20px;height:20px; }
+  .paper{
+    background:radial-gradient(120% 70% at 50% 0%, rgba(242,169,59,.15), transparent 60%), var(--paper);
+    color:var(--paper-text); border-radius:8px 22px 22px 8px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(120,90,40,.15);
+    padding:clamp(24px,5vw,48px); position:relative;
+  }
+  .paper::before{ content:""; position:absolute; left:14px; top:0; bottom:0; width:1px; background:rgba(120,90,40,.18); }
+  .reading{ font-family:var(--serif); font-size:var(--read-size,1.5rem); line-height:1.95; }
+  .reading p{ margin:0 0 .9em; }
+  .reading p:last-child{ margin-bottom:0; }
+  .w{ font:inherit; background:none; border:0; color:inherit; padding:1px 2px; margin:0 -2px; border-radius:6px; cursor:pointer; min-height:0; text-align:inherit; transition:background-color .16s ease,color .16s ease; -webkit-tap-highlight-color:transparent; }
+  .w:hover{ background:var(--amber-bg); }
+  .w.correct{ background:var(--mint-bg); color:#0d4a36; }
+  .w.close{ background:var(--amber-bg); color:#6b4a05; }
+  .w.misread{ background:var(--coral-bg); color:#7c2606; font-weight:700; }
+  .w.skipped{ color:#9aa7ab; text-decoration:underline dotted #c23c14 2px; text-underline-offset:5px; }
+  .w.current{ box-shadow:inset 0 -3px 0 var(--accent); background:rgba(242,169,59,.18); }
+  .legend{ display:flex; gap:14px; flex-wrap:wrap; font-size:.85rem; color:var(--dim); margin:12px 2px 0; font-weight:700; }
+  .legend i{ display:inline-block; width:13px;height:13px;border-radius:4px; vertical-align:-2px; margin-right:5px; }
+  .controls{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; align-items:stretch; }
+  .mic-btn{ flex:1 1 220px; font-size:1.12rem; padding:16px 24px; min-height:62px; }
+  .mic-btn.listening{ background:var(--coral); color:#fff; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(220,90,40,.5);} 50%{ box-shadow:0 0 0 15px rgba(220,90,40,0);} }
+  @media (prefers-reduced-motion: reduce){ .mic-btn.listening{ animation:none; } .bar i{ transition:none; } }
+  .heard{ display:none; margin-top:14px; background:var(--teal); color:#cfe3dc; border-radius:14px; padding:13px 17px; font-size:.98rem; }
+  .heard.show{ display:block; }
+  .heard b{ color:var(--accent); display:block; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px; }
+  .panel{ display:none; }
+  .panel.show{ display:block; }
+  .score-head{ display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  .big-score{ font-family:var(--serif); font-size:3.4rem; font-weight:800; line-height:1; color:var(--mint); }
+  @media (prefers-color-scheme: dark){ .big-score{ color:#5fd3ab; } }
+  .counts{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+  .tricky-list{ display:grid; gap:10px; margin-top:14px; }
+  .tricky{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--surface2); border:1px solid var(--border); border-radius:16px; padding:13px 16px; }
+  .tricky .word{ font-family:var(--serif); font-size:1.45rem; font-weight:700; }
+  .tricky .why{ font-size:.88rem; color:var(--dim); flex:1 1 140px; }
+  .tricky .verdict{ font-size:.92rem; font-weight:900; width:100%; }
+  .verdict.good{ color:var(--mint); } .verdict.try{ color:var(--coral); }
+  @media (prefers-color-scheme: dark){ .verdict.good{ color:#5fd3ab;} .verdict.try{ color:#ff9c73;} }
+  .q-meta{ font-size:.85rem; font-weight:900; letter-spacing:.07em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:8px; }
+  .q-text{ font-family:var(--serif); font-size:1.3rem; line-height:1.55; margin-bottom:6px; }
+  .q-context{ font-family:var(--serif); font-style:italic; color:var(--dim); font-size:1.05rem; line-height:1.6; margin-bottom:14px; }
+  .choices{ display:grid; gap:10px; margin-top:16px; }
+  .choice{ font:inherit; text-align:left; background:var(--surface2); color:var(--text); border:1.5px solid var(--border); border-radius:15px; padding:14px 17px; cursor:pointer; font-size:1.02rem; line-height:1.45; min-height:54px; }
+  .choice:hover:not(:disabled){ border-color:var(--accent); }
+  .choice.right{ background:var(--mint-bg); border-color:var(--mint); color:#0d4a36; font-weight:800; }
+  .choice.wrong{ background:var(--coral-bg); border-color:var(--coral); color:#6d2105; }
+  .choice:disabled{ cursor:default; opacity:.85; }
+  .explain{ display:none; margin-top:16px; background:var(--amber-bg); color:#4a3a12; border-radius:14px; padding:14px 17px; font-size:.98rem; }
+  .explain.show{ display:block; }
+  .hidden{ display:none !important; }
+
+  /* ---------- word sheet / notebook ---------- */
+  .overlay{ position:fixed; inset:0; background:rgba(5,20,25,.55); display:none; align-items:flex-end; justify-content:center; z-index:50; padding:0; }
+  .overlay.show{ display:flex; }
+  .sheet{ background:var(--surface); color:var(--text); width:100%; max-width:640px; max-height:88vh; overflow:auto; border-radius:24px 24px 0 0; padding:24px 24px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  @media (min-width:700px){ .overlay{ align-items:center; padding:20px; } .sheet{ border-radius:24px; } }
+  .sheet .word-big{ font-family:var(--serif); font-size:2.6rem; font-weight:800; line-height:1.05; }
+  .phonetic{ color:var(--dim); font-size:1.05rem; margin-top:2px; }
+  .def{ margin-top:16px; }
+  .def .pos{ font-style:italic; font-family:var(--serif); color:var(--accent-strong); font-weight:700; }
+  .def ol{ margin:5px 0 0; padding-left:22px; }
+  .def li{ margin-bottom:6px; }
+  .def .ex{ color:var(--dim); font-style:italic; font-family:var(--serif); }
+  .sheet .inbook{ margin-top:18px; background:var(--surface2); border-radius:14px; padding:13px 16px; font-family:var(--serif); font-style:italic; line-height:1.6; }
+  .close-x{ float:right; }
+  .notebook-word{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:13px 2px; border-bottom:1px solid var(--border); }
+  .notebook-word .word{ font-family:var(--serif); font-size:1.35rem; font-weight:700; flex:1 1 130px; }
+  .notebook-word .small{ font-size:.85rem; color:var(--dim); display:block; font-family:var(--sans); font-weight:400; }
+
+  .appbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+  .appbar .who{font-weight:900;margin-right:2px}
+  .chip{font:inherit;font-weight:900;border:1.5px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--teal);color:#f7ead0;border-color:var(--teal)}
+  .appbar .spacer{flex:1}
+  .library{margin-top:22px}
+  .book-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 2px;border-bottom:1px solid var(--border)}
+  .book-row:last-child{border-bottom:0}
+  .book-row .bt{font-family:var(--serif);font-weight:700;font-size:1.15rem;flex:1 1 220px}
+  .book-row .bm{display:block;font-family:var(--sans);font-weight:400;font-size:.88rem;color:var(--dim);margin-top:2px}
+  .empty-lib{color:var(--dim);padding:6px 2px 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= SETUP ================= -->
+  <main id="setupView">
+    <div class="appbar" role="group" aria-label="Reader profile and backup">
+      <span class="who">Who&rsquo;s reading?</span>
+      <button class="chip" data-profile="Nathalie" aria-pressed="true">Nathalie</button>
+      <button class="chip" data-profile="Emilie" aria-pressed="false">Emilie</button>
+      <button class="chip" data-profile="Guest" aria-pressed="false">Guest</button>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-small" id="backupExportBtn" type="button">Backup export</button>
+      <button class="btn btn-ghost btn-small" id="backupImportBtn" type="button">Backup import</button>
+      <input type="file" id="backupInput" accept=".json,application/json" class="hidden">
+    </div>
+
+    <div class="lantern" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6l1.2 2.4L16 9l-2 1.9.5 2.7L12 12.3 9.5 13.6 10 10.9 8 9l2.8-.6z" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <h1>Read it out loud.<br>Catch every <span class="hl">tricky word</span>.</h1>
+    <p class="lede">Bring a real book — paste a chapter, upload a file, or drop in a web page link. Read each passage out loud while the page listens word by word, then hear the words you missed said properly and answer questions about what you just read.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Ways to add a book">
+        <button class="tab" role="tab" data-tab="paste" aria-selected="true">Paste text</button>
+        <button class="tab" role="tab" data-tab="file" aria-selected="false">Upload a file</button>
+        <button class="tab" role="tab" data-tab="link" aria-selected="false">Web page link</button>
+        <button class="tab" role="tab" data-tab="resume" aria-selected="false">Resume a session</button>
+      </div>
+
+      <section id="tab-paste">
+        <label class="field" for="pasteTitle">Book or chapter title</label>
+        <input type="text" id="pasteTitle" placeholder="e.g. Charlotte's Web — Chapter 3" autocomplete="off">
+        <label class="field" for="pasteText">The text</label>
+        <textarea id="pasteText" placeholder="Paste a chapter, a story, a school reading assignment… as much as you like. It gets split into short passages for you."></textarea>
+        <p class="hint">Tip: a whole chapter works better than a whole book — passages and questions stay focused.</p>
+      </section>
+
+      <section id="tab-file" class="hidden">
+        <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Choose a PDF, DOCX or TXT file">
+          <strong>Drop a file here, or click to choose</strong>
+          <span>PDF, DOCX, or TXT — read right here in the browser, never uploaded anywhere</span>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain" class="hidden">
+        <p class="hint">Scanned PDFs that are really photographs of pages have no text inside them — those won't work. E-books and exported documents work well.</p>
+      </section>
+
+      <section id="tab-link" class="hidden">
+        <label class="field" for="linkUrl">Web page address</label>
+        <input type="url" id="linkUrl" placeholder="https://www.gutenberg.org/files/11/11-h/11-h.htm" autocomplete="off">
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-teal" id="fetchBtn">Get the text</button>
+        </div>
+        <p class="hint">Works best with plain book and article pages, like Project Gutenberg. Some sites block other pages from reading them — if that happens, copy the text and use Paste instead.</p>
+      </section>
+
+      <section id="tab-resume" class="hidden">
+        <p>Last time you read, you could download a <b>session file</b>. Open it here and the book, your place in it, and your tricky words all come back — no account needed.</p>
+        <div class="row" style="margin-top:6px">
+          <button class="btn btn-teal" id="resumeBtn">Choose a session file</button>
+        </div>
+        <input type="file" id="resumeInput" accept=".json,application/json" class="hidden">
+      </section>
+
+      <div class="status" id="setupStatus" role="status"></div>
+
+      <div style="margin-top:22px">
+        <label class="field">How long is each passage?</label>
+        <div class="seg" id="lengthSeg">
+          <button data-words="70" aria-pressed="false"><b>Short</b><span>about 1 minute of reading</span></button>
+          <button data-words="130" aria-pressed="true"><b>Medium</b><span>about 2 minutes</span></button>
+          <button data-words="220" aria-pressed="false"><b>Longer</b><span>3–4 minutes, fewer stops</span></button>
+        </div>
+        <p class="hint">Questions come after every passage, so this also sets how often reading pauses for a check.</p>
+      </div>
+
+      <div class="preview" id="preview">
+        <h2 id="previewTitle"></h2>
+        <div class="meta" id="previewMeta"></div>
+        <p class="first" id="previewFirst"></p>
+        <div class="row">
+          <button class="btn btn-primary" id="startBtn">Start reading
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn-ghost" id="clearBtn">Use something else</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <button class="btn btn-ghost btn-small" id="sampleBtn">No book handy? Try a sample story</button>
+    </div>
+
+    <div class="mic-note"><span class="dot" id="micDot"></span><span id="micNote"></span></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost btn-small" id="micTestBtn" type="button">Test the microphone</button>
+    </div>
+    <div class="status" id="micTestStatus" role="status"></div>
+
+
+    <div class="card library" id="libraryCard">
+      <h2 id="libraryTitle">Nathalie&rsquo;s books</h2>
+      <div id="libraryList"></div>
+      <p class="hint">Books you start stay here for this visit, with your place, tricky words, and scores. Tap <b>Backup export</b> before closing to keep everything &mdash; all three readers &mdash; in one file, and <b>Backup import</b> on any computer to bring it all back. Old session files import too.</p>
+    </div>
+    <div class="how">
+      <div><div class="n">1</div><h3>Read out loud</h3><p>The microphone follows along. Words turn green as you read them right; missed and skipped words are marked, so nothing slips past quietly.</p></div>
+      <div><div class="n">2</div><h3>Fix the tricky words</h3><p>Hear each missed word said properly — normal or slow — then say it back yourself. Tap any word, any time, for its meaning.</p></div>
+      <div><div class="n">3</div><h3>Prove you got it</h3><p>A few questions after every passage: what the hard words mean, which word belongs in the sentence, and what actually happened.</p></div>
+    </div>
+
+    <p class="foot-note">No login and no server &mdash; like DictaKids and QuizCraft, your records travel in one backup file you keep. To put this on a desktop in Chrome: open its address, then the &#8942; menu &rarr; Save and share &rarr; Create shortcut.</p>
+  </main>
+
+  <!-- ================= READER ================= -->
+  <main id="readerView" class="hidden">
+    <div class="toolbar">
+      <button class="btn btn-ghost btn-small" id="newBookBtn">← New book</button>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-small" id="notebookBtn">Tricky words <span id="notebookCount"></span></button>
+      <button class="btn btn-ghost btn-small" id="saveSessionBtn">Download session file</button>
+    </div>
+
+    <h2 class="book-title" id="bookTitle"></h2>
+    <div class="progress-line">
+      <span id="passageLabel"></span>
+      <span class="bar"><i id="progressBar"></i></span>
+      <span id="doneLabel"></span>
+    </div>
+    <div class="jump">
+      <button class="icon-btn" id="prevBtn" aria-label="Previous passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <select id="passageSelect" aria-label="Jump to a passage"></select>
+      <button class="icon-btn" id="nextBtn" aria-label="Next passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="icon-btn" id="fontDown" aria-label="Smaller text" style="font-size:.85rem">A−</button>
+      <button class="icon-btn" id="fontUp" aria-label="Bigger text">A+</button>
+    </div>
+
+    <div class="paper"><div class="reading" id="readingText"></div></div>
+    <div class="legend" id="legend">
+      <span><i style="background:var(--mint-bg)"></i>read right</span>
+      <span><i style="background:var(--amber-bg)"></i>close — check it</span>
+      <span><i style="background:var(--coral-bg)"></i>different word heard</span>
+      <span><i style="background:transparent;border-bottom:2px dotted #c23c14;border-radius:0"></i>skipped</span>
+      <span>Tap any word to hear it and see what it means.</span>
+    </div>
+
+    <div class="controls" id="readControls">
+      <button class="btn btn-primary mic-btn" id="micBtn"></button>
+      <button class="btn btn-ghost" id="hearBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+        Hear it read
+      </button>
+      <button class="btn btn-teal" id="finishBtn">I finished reading →</button>
+    </div>
+    <div class="status" id="readerStatus" role="status"></div>
+    <div class="heard" id="heardBox"><b>What the microphone heard</b><span id="heardText"></span></div>
+
+    <section class="card panel" id="resultsPanel"></section>
+    <section class="card panel" id="quizPanel"></section>
+    <section class="card panel" id="summaryPanel"></section>
+  </main>
+</div>
+
+<!-- word sheet -->
+<div class="overlay" id="wordOverlay" role="dialog" aria-modal="true" aria-label="Word details">
+  <div class="sheet" id="wordSheet"></div>
+</div>
+<!-- notebook -->
+<div class="overlay" id="notebookOverlay" role="dialog" aria-modal="true" aria-label="Tricky words notebook">
+  <div class="sheet" id="notebookSheet"></div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   ReadAlong Coach — standalone page.
+   Everything runs in this browser: file reading, microphone listening
+   (Web Speech), pronunciation (speech synthesis), dictionary lookups
+   (dictionaryapi.dev), and questions built from the passage itself.
+   No account, no server, nothing stored — a downloadable session file
+   carries the book and progress between sittings.
+   ===================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function uniq(a){ var s={},o=[]; a.forEach(function(x){ if(!s[x]){s[x]=1;o.push(x);} }); return o; }
+
+/* ------------------------- words & passages ------------------------- */
+var SMALL=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+var TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function numberWords(n){
+  if(!isFinite(n)||n<0||n>999) return null;
+  if(n<20) return SMALL[n];
+  if(n<100) return TENS[Math.floor(n/10)] + (n%10 ? SMALL[n%10] : "");
+  return SMALL[Math.floor(n/100)]+"hundred" + (n%100 ? numberWords(n%100) : "");
+}
+function normalizeWord(raw){
+  var w = String(raw).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,"").replace(/^'+|'+$/g,"");
+  if(/^\d+$/.test(w)) w = numberWords(Number(w)) || w;
+  return w.replace(/'/g,"");
+}
+function displayWord(raw){ return String(raw).replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9'’]+$/g,"") || raw; }
+
+var ABBREV = /\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Ave|Blvd|vs|etc|e\.g|i\.e|U\.S|U\.K|a\.m|p\.m|No|Fig|Capt|Lt|Gen|Rev|Hon)\./g;
+function splitSentences(paragraph){
+  var p = paragraph.replace(ABBREV, function(m){ return m.replace(/\./g,""); })
+    .replace(/(\d)\.(\d)/g,"$1$2").replace(/\b([A-Z])\.(?=\s[A-Z])/g,"$1");
+  var parts = p.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*)?\s*/g) || [p];
+  return parts.map(function(s){ return s.replace(//g,".").trim(); })
+              .filter(function(s){ return /[A-Za-z0-9]/.test(s); });
+}
+function buildPassages(body, target){
+  var units = [];
+  body.split(/\n{2,}/).map(function(p){ return p.replace(/\n/g," ").trim(); }).filter(Boolean)
+  .forEach(function(para, pi){
+    var sentences = splitSentences(para);
+    sentences.forEach(function(s,i){
+      units.push({ text:s, para:pi, endsPara:i===sentences.length-1,
+        words:s.split(/\s+/).filter(function(w){ return normalizeWord(w); }).length });
+    });
+  });
+  var groups=[], current=[], count=0;
+  units.forEach(function(u){
+    if(current.length && count+u.words > target*1.45 && count >= target*0.6){ groups.push(current); current=[]; count=0; }
+    current.push(u); count += u.words;
+    if(count >= target || (u.endsPara && count >= target*0.78)){ groups.push(current); current=[]; count=0; }
+  });
+  if(current.length){
+    if(groups.length && count < target*0.35) groups[groups.length-1] = groups[groups.length-1].concat(current);
+    else groups.push(current);
+  }
+  return groups.map(function(group, index){
+    var tokens=[], paraCounter=-1, lastPara=-1, sentences=[];
+    group.forEach(function(u){
+      if(u.para!==lastPara){ paraCounter++; lastPara=u.para; }
+      sentences.push(u.text);
+      u.text.split(/\s+/).filter(Boolean).forEach(function(raw){
+        tokens.push({ raw:raw, norm:normalizeWord(raw), para:paraCounter, sentence:u.text });
+      });
+    });
+    var wordIdx = tokens.map(function(t,i){ return t.norm?i:-1; }).filter(function(i){ return i>=0; });
+    return { index:index, text:group.map(function(u){return u.text;}).join(" "),
+             tokens:tokens, wordIdx:wordIdx, sentences:sentences, wordCount:wordIdx.length };
+  });
+}
+
+var STOP = {};
+("the of and a an in to it is was he she they we you i his her their our your my him them us me at on for with as by but or not be had have has were are am been being do did does done will would could should can may might must shall if then than that this these those there here what when where who whom which why how all any some no one two out up down over under again very just so too also into from about after before between through during each other more most such only own same don should now s t d ll re ve m oh well yes said say says got get go going went come came see saw look looked know knew think thought want wanted like little big old new good day way man woman time year people hand part place case week point home water room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city name team minute idea body back parent face others level office door health person art war history party result change morning reason research girl boy moment air teacher force education").split(" ").forEach(function(w){ STOP[w]=1; });
+
+/* ------------------------- alignment ------------------------- */
+var HOMOPHONES = {};
+["there their theyre","to too two","hear here","where wear","which witch","right write rite","see sea","son sun","one won","know no","new knew","flower flour","brake break","steal steel","weak week","night knight","bare bear","hair hare","pair pear","stair stare","tail tale","male mail","sail sale","wait weight","eight ate","great grate","peace piece","whole hole","hour our","allowed aloud","threw through","for four","by buy bye","hi high","i eye","be bee","would wood","red read","led lead","sent cent scent","scene seen","sight site","sole soul","some sum","waist waste","way weigh","weather whether","your youre","aisle isle","altar alter","arc ark","aunt ant","ball bawl","base bass","beach beech","beat beet","bell belle","berry bury","bite byte","blew blue","board bored","bread bred","cache cash","cell sell","cereal serial","cheap cheep","check cheque","chord cord","climb clime","coarse course","colonel kernel","council counsel","creak creek","cue queue","currant current","cymbal symbol","dam damn","days daze","dear deer","dew due","die dye","doe dough","earn urn","fair fare","feat feet","fir fur","flair flare","flea flee","flew flu","forth fourth","foul fowl","gait gate","gene jean","gnu knew","groan grown","guessed guest","hail hale","hall haul","hart heart","hay hey","heal heel","heard herd","him hymn","hoarse horse","idle idol","in inn","jam jamb","key quay","knead need","knit nit","knot not","knows nose","lain lane","leak leek","lessen lesson","liar lyre","lie lye","limb limn","loan lone","made maid","main mane","manner manor","marshal martial","meat meet","medal meddle","might mite","mind mined","miner minor","missed mist","moan mown","morning mourning","muscle mussel","naval navel","none nun","oar or ore","ode owed","oh owe","pail pale","pain pane","passed past","patience patients","pause paws","peak peek","peal peel","pearl purl","pedal petal","peer pier","plain plane","plum plumb","pole poll","praise prays","pray prey","principal principle","profit prophet","rain reign rein","raise rays","rap wrap","read reed","real reel","rest wrest","rhyme rime","ring wring","road rode","role roll","root route","rose rows","rote wrote","rough ruff","sail sale","scene seen","sea see","seam seem","seed cede","sew so sow","shear sheer","shoe shoo","side sighed","sign sine","slay sleigh","soar sore","sole soul","stair stare","stake steak","stationary stationery","stile style","straight strait","suite sweet","sunday sundae","taught taut","tea tee","team teem","tear tier","tern turn","throne thrown","thyme time","tide tied","tire tyre","toad towed","told tolled","tough tuff","tow toe","tray trey","troop troupe","vain vane vein","vale veil","waist waste","wait weight","waive wave","ware wear","weak week","wet whet","whale wail","which witch","whine wine","whole hole","whose whos","wood would","wore war","wring ring","write right","wrote rote","yoke yolk","ate eight","aye eye i","bait bate","bier beer","braid brayed","breach breech","brewed brood","bus buss","but butt","capital capitol","chews choose","cite sight site","coal cole","coat cote","cousin cozen","descent dissent","done dun","draft draught","dying dyeing","ensure insure","fairy ferry","file phial","find fined","flier flyer","forbear forebear","gaol jail","graft graphed","guise guys","hangar hanger","heroin heroine","higher hire","hostel hostile","immanent imminent","islet eyelet","jinks jinx","lam lamb","laud lord","lay lei","lewd lued","liquor licker","loath loathe","mare mayor","mat matte","mean mien","mews muse","mold mould","moral morale","oars ores","offal awful","oral aural","overdo overdue","parley parlay","pastor pasture","payed paid","penance pennants","phrase frays","pic pick","pigeon pidgin","plaice place","plait plate","pome poem","populace populous","precedence precedents","premier premiere","prier prior","prostate prostrate","quiver quiver","rabbet rabbit","receipt reseat","residence residents","rheum room","riband ribbon","roar raw","rot wrought","rout route","salvage selvedge","seller cellar","senior senor","serge surge","sewer sower","shah shaw","silicon silicone","sir sur","spade spayed","step steppe","subtle suttle","succor sucker","suede swayed","tale tail","teas tease tees","tighten titan","timber timbre","tort torte","tuba tuber","venal venial","vicious viscous","wanted wonted","warn worn","weal wheel","well wheel","wen when","whey way","whig wig","whirred word","wholly holy","why y","wield wheeled","wile while","worn warn","wreck rec","wretch retch"]
+.forEach(function(g){ var ws=g.split(" "); ws.forEach(function(w){ HOMOPHONES[w]=HOMOPHONES[w]||{}; ws.forEach(function(o){ HOMOPHONES[w][o]=1; }); }); });
+
+function editDistance(a,b){
+  if(Math.abs(a.length-b.length)>3) return 99;
+  var prev=[], cur=[], i, j;
+  for(j=0;j<=b.length;j++) prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur[0]=i;
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    var t=prev; prev=cur; cur=t;
+  }
+  return prev[b.length];
+}
+function compareWords(target, heard){
+  if(!target||!heard) return "different";
+  if(target===heard) return "exact";
+  if(HOMOPHONES[target] && HOMOPHONES[target][heard]) return "exact";
+  if(target+"s"===heard||heard+"s"===target||target+"ed"===heard||heard+"ed"===target) return "close";
+  var d=editDistance(target,heard);
+  if((target.length>=5&&d<=1)||(target.length>=9&&d<=2)) return "close";
+  return "different";
+}
+/* Needleman–Wunsch: which passage words were read right, misread, or
+   skipped. Words past the furthest point reached stay "pending". */
+function alignReading(targets, heardWords){
+  var n=targets.length, m=heardWords.length;
+  var result=targets.map(function(){ return {status:"pending",heard:""}; });
+  if(!n||!m) return result;
+  var SKIP=-1.6, EXTRA=-1.1, score=[], move=[], i, j;
+  for(i=0;i<=n;i++){ score.push(new Array(m+1).fill(0)); move.push(new Array(m+1).fill("")); }
+  for(i=1;i<=n;i++){ score[i][0]=i*SKIP; move[i][0]="skip"; }
+  for(j=1;j<=m;j++){ score[0][j]=j*EXTRA; move[0][j]="extra"; }
+  function pairScore(t,h){ var k=compareWords(t,h); return k==="exact"?3:k==="close"?1.8:-2; }
+  for(i=1;i<=n;i++) for(j=1;j<=m;j++){
+    var diag=score[i-1][j-1]+pairScore(targets[i-1],heardWords[j-1]);
+    var sk=score[i-1][j]+SKIP, ex=score[i][j-1]+EXTRA;
+    var best=Math.max(diag,sk,ex);
+    score[i][j]=best; move[i][j]= best===diag?"pair":best===sk?"skip":"extra";
+  }
+  i=n; j=m; var pairs=[];
+  while(i>0||j>0){
+    var mv = i===0?"extra":j===0?"skip":move[i][j];
+    if(mv==="pair"){ pairs.push({t:i-1,h:heardWords[j-1]}); i--; j--; }
+    else if(mv==="skip"){ pairs.push({t:i-1,h:null}); i--; }
+    else j--;
+  }
+  pairs.reverse();
+  var last=-1;
+  pairs.forEach(function(p){ if(p.h!==null && p.t>last) last=p.t; });
+  pairs.forEach(function(p){
+    if(p.t>last) return;
+    if(p.h===null) result[p.t]={status:"skipped",heard:""};
+    else { var k=compareWords(targets[p.t],p.h);
+      result[p.t]={status:k==="exact"?"correct":k==="close"?"close":"misread", heard:p.h}; }
+  });
+  return result;
+}
+
+/* ------------------------- speech out ------------------------- */
+var cachedVoice=null;
+function pickVoice(){
+  if(cachedVoice) return cachedVoice;
+  var voices=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  if(!voices.length) return null;
+  var us=voices.filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+  var pool=us.length?us:voices.filter(function(v){ return /^en/i.test(v.lang); });
+  var pref=["Google US English","Microsoft Aria","Microsoft Jenny","Samantha","Microsoft Zira"];
+  for(var i=0;i<pref.length;i++){ var f=pool.filter(function(v){return v.name.indexOf(pref[i])>=0;})[0]; if(f){cachedVoice=f;return f;} }
+  cachedVoice=pool[0]||null; return cachedVoice;
+}
+function speak(text, rate){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US"; u.rate=rate||0.92; u.pitch=1;
+  var v=pickVoice(); if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+function speakWord(w, slow){ speak(w, slow?0.58:0.82); }
+if("speechSynthesis" in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ cachedVoice=null; pickVoice(); }; }
+
+/* ------------------------- speech in ------------------------- */
+function recognitionCtor(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+
+/* Chrome's speech service often refuses with "not-allowed" until the page
+   itself holds a real microphone grant -- the site setting in the address
+   bar is not enough, and it says nothing about a page shown inside another
+   page's viewer. So always open the microphone for real first (that is what
+   makes Chrome show its permission prompt), then hand over to speech
+   recognition. If the microphone cannot be opened at all, say which of the
+   different problems it actually is instead of blaming the setting. */
+var micGranted=false;
+function isEmbedded(){ try{ return window.self!==window.top; }catch(e){ return true; } }
+function micPolicyBlocked(){
+  try{
+    var pol=document.permissionsPolicy||document.featurePolicy;
+    if(pol&&typeof pol.allowsFeature==="function") return pol.allowsFeature("microphone")===false;
+  }catch(e){}
+  return false;
+}
+var MIC_HOST_BLOCKED="Your microphone and Chrome's Allow setting are probably fine \u2014 this view is the problem. The page is being shown inside a shared-link viewer, and that viewer is not passing microphone access through to the page inside it, so no setting in Chrome can change it. Listening needs this page opened at its own web address in Chrome. Everything else still works here: read aloud, tap hard words to hear them and see their meanings, and take the questions.";
+function micAccessError(err){
+  var name=(err&&err.name)||"";
+  if(micPolicyBlocked()||name==="SecurityError") return MIC_HOST_BLOCKED;
+  if(name==="NotAllowedError"){
+    if(isEmbedded()) return MIC_HOST_BLOCKED+" (If Chrome did just show a permission prompt, press the button once more and choose Allow.)";
+    return "Chrome refused the microphone for this address. Click the icon at the left of Chrome's address bar, set Microphone to Allow, reload the page, and try again. If Windows is in the way, also check Settings \u2192 Privacy \u2192 Microphone and make sure Chrome is allowed there.";
+  }
+  if(name==="NotFoundError"||name==="OverconstrainedError") return "No microphone was found on this computer. Plug one in or connect a headset, check it is the selected input in the sound settings, then try again.";
+  if(name==="NotReadableError") return "The microphone is there but another app is holding it \u2014 a video call, a recorder, or a camera app. Close that app and try again.";
+  return "The microphone could not be opened ("+(name||"unknown error")+"). Close other apps that might be using it, reload the page, and try again.";
+}
+function ensureMicAccess(){
+  if(micGranted) return Promise.resolve(null);
+  if(micPolicyBlocked()) return Promise.resolve(MIC_HOST_BLOCKED);
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return Promise.resolve(null);
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    stream.getTracks().forEach(function(t){ t.stop(); });
+    micGranted=true;
+    return null;
+  }).catch(function(err){ return micAccessError(err); });
+}
+function micErrorMessage(code){
+  if(code==="not-allowed"||code==="service-not-allowed"){
+    if(micPolicyBlocked()) return MIC_HOST_BLOCKED;
+    if(micGranted) return "The microphone itself works \u2014 Chrome just let this page open it \u2014 but Chrome's speech-recognition service refused to start. That happens in Incognito windows, in supervised or school Chrome profiles, and inside some shared-link viewers. Try a regular Chrome window with this page at its own web address; the rest of the page works either way.";
+    return isEmbedded() ? MIC_HOST_BLOCKED
+      : "Chrome refused the microphone for this address. Click the icon at the left of Chrome's address bar, set Microphone to Allow, reload the page, and try again.";
+  }
+  if(code==="audio-capture") return "No microphone was found on this computer. Check that one is plugged in and selected in the sound settings.";
+  if(code==="network") return "Listening needs an internet connection in Chrome, and it dropped. Try again in a moment.";
+  if(code==="no-speech") return "I didn't hear anything that time. Move a little closer to the microphone and try again.";
+  return "Listening stopped unexpectedly. Tap the microphone button to try again.";
+}
+var listener={ rec:null, want:false, finalText:"", sessionFinal:"", interim:"", onUpdate:null, onError:null, onState:null };
+function listenerTranscript(){ return (listener.finalText+" "+listener.sessionFinal+" "+listener.interim).replace(/\s+/g," ").trim(); }
+function startListening(){
+  var Ctor=recognitionCtor();
+  if(!Ctor){ if(listener.onError) listener.onError("This browser can't listen to reading. Open this page in Chrome on a computer or Android phone for the microphone check."); return false; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  listener.want=true;
+  if(listener.onState) listener.onState(true);
+  ensureMicAccess().then(function(problem){
+    if(problem){
+      listener.want=false;
+      if(listener.onState) listener.onState(false);
+      if(listener.onError) listener.onError(problem);
+      return;
+    }
+    if(listener.want) launch();
+  });
+  function launch(){
+    if(!listener.want) return;
+    var rec=new Ctor();
+    rec.lang="en-US"; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+    listener.sessionFinal=""; listener.interim="";
+    rec.onresult=function(e){
+      var fin="", inter="";
+      for(var i=0;i<e.results.length;i++){
+        var r=e.results[i]; if(!r||!r[0]) continue;
+        if(r.isFinal) fin+=r[0].transcript+" "; else inter+=r[0].transcript;
+      }
+      listener.sessionFinal=fin; listener.interim=inter;
+      if(listener.onUpdate) listener.onUpdate(listenerTranscript());
+    };
+    rec.onerror=function(e){
+      if(e.error==="no-speech"||e.error==="aborted") return; /* onend restarts */
+      listener.want=false;
+      if(listener.onState) listener.onState(false);
+      if(listener.onError) listener.onError(micErrorMessage(e.error));
+    };
+    rec.onend=function(){
+      listener.finalText=(listener.finalText+" "+listener.sessionFinal).replace(/\s+/g," ").trim();
+      listener.sessionFinal=""; listener.interim="";
+      if(listener.onUpdate) listener.onUpdate(listenerTranscript());
+      if(listener.want) setTimeout(launch,180);
+      else if(listener.onState) listener.onState(false);
+    };
+    listener.rec=rec;
+    try{ rec.start(); if(listener.onState) listener.onState(true); }
+    catch(err){ if(listener.want) setTimeout(launch,450); }
+  }
+  return true;
+}
+function stopListening(){
+  listener.want=false;
+  try{ if(listener.rec) listener.rec.stop(); }catch(e){}
+  if(listener.onState) listener.onState(false);
+}
+function resetListener(){ stopListening(); listener.finalText=""; listener.sessionFinal=""; listener.interim=""; }
+
+/* Listen for one word and judge it. */
+function checkSpokenWord(target){
+  return ensureMicAccess().then(function(problem){
+    if(problem) return {result:"error", heard:problem};
+    return checkSpokenWordNow(target);
+  });
+}
+function checkSpokenWordNow(target){
+  return new Promise(function(resolve){
+    var Ctor=recognitionCtor();
+    if(!Ctor){ resolve({result:"error", heard:"This browser can't listen — Chrome can check your pronunciation."}); return; }
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    var wasListening=listener.want; if(wasListening) stopListening();
+    var rec=new Ctor();
+    rec.lang="en-US"; rec.continuous=false; rec.interimResults=false; rec.maxAlternatives=5;
+    var settled=false;
+    function done(v){ if(!settled){ settled=true; clearTimeout(timer); resolve(v); } }
+    var timer=setTimeout(function(){ try{rec.abort();}catch(e){} done({result:"error",heard:"I didn't hear anything. Tap again and say the word clearly."}); },9000);
+    rec.onresult=function(e){
+      var alts=[];
+      for(var i=0;i<e.results.length;i++){ var r=e.results[i]; for(var j=0;j<r.length;j++) alts.push(r[j].transcript||""); }
+      var targetNorm=normalizeWord(target);
+      var heardWords=[];
+      alts.forEach(function(a){ a.split(/\s+/).forEach(function(w){ var n=normalizeWord(w); if(n) heardWords.push(n); }); });
+      var first=(alts[0]||"").trim();
+      if(heardWords.some(function(h){ return compareWords(targetNorm,h)==="exact"; })) done({result:"right",heard:first});
+      else if(heardWords.some(function(h){ return compareWords(targetNorm,h)==="close"; })) done({result:"close",heard:first});
+      else done({result:"wrong",heard:first});
+    };
+    rec.onerror=function(e){ done({result:"error",heard:micErrorMessage(e.error)}); };
+    rec.onend=function(){ done({result:"error",heard:"I didn't hear anything. Tap again and say the word clearly."}); };
+    try{ rec.start(); }catch(e){ done({result:"error",heard:"The microphone couldn't start. Try again."}); }
+  });
+}
+
+/* ------------------------- dictionary ------------------------- */
+var dictCache={};
+function dictCandidates(word){
+  var w=normalizeWord(word), out=[w];
+  function add(x){ if(x&&x.length>=2&&out.indexOf(x)<0) out.push(x); }
+  if(/ies$/.test(w)) add(w.slice(0,-3)+"y");
+  if(/es$/.test(w)) add(w.slice(0,-2));
+  if(/s$/.test(w)) add(w.slice(0,-1));
+  if(/ied$/.test(w)) add(w.slice(0,-3)+"y");
+  if(/ed$/.test(w)){ add(w.slice(0,-2)); add(w.slice(0,-1)); if(/(.)\1ed$/.test(w)) add(w.slice(0,-3)); }
+  if(/ing$/.test(w)){ add(w.slice(0,-3)); add(w.slice(0,-3)+"e"); if(/(.)\1ing$/.test(w)) add(w.slice(0,-4)); }
+  if(/ly$/.test(w)) add(w.slice(0,-2));
+  if(/est$/.test(w)){ add(w.slice(0,-3)); add(w.slice(0,-2)); }
+  if(/er$/.test(w)){ add(w.slice(0,-2)); add(w.slice(0,-1)); }
+  return out;
+}
+function lookupWord(word){
+  var key=normalizeWord(word);
+  if(dictCache[key]!==undefined) return Promise.resolve(dictCache[key]);
+  var candidates=dictCandidates(word), i=0;
+  function next(){
+    if(i>=candidates.length){ dictCache[key]=null; return null; }
+    var c=candidates[i++];
+    return fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(c))
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(data){
+        if(!data||!data[0]||!data[0].meanings||!data[0].meanings.length) return next();
+        var e=data[0], phonetic=e.phonetic||"";
+        if(!phonetic&&e.phonetics){ for(var k=0;k<e.phonetics.length;k++) if(e.phonetics[k].text){ phonetic=e.phonetics[k].text; break; } }
+        var entry={ word:e.word||c, phonetic:phonetic,
+          meanings:e.meanings.slice(0,3).map(function(m){ return { pos:m.partOfSpeech,
+            defs:m.definitions.slice(0,2).map(function(d){ return {definition:d.definition, example:d.example||""}; }) }; }) };
+        dictCache[key]=entry; return entry;
+      })
+      .catch(function(){ return next(); });
+  }
+  return Promise.resolve().then(next);
+}
+function firstDefinition(entry){
+  if(!entry) return "";
+  for(var i=0;i<entry.meanings.length;i++) if(entry.meanings[i].defs[0]) return entry.meanings[i].defs[0].definition;
+  return "";
+}
+
+/* ------------------------- state ------------------------- */
+var state={
+  title:"", text:"", passages:[], idx:0, targetWords:130,
+  notebook:{}, /* norm -> {word, sentence, misses, mastered} */
+  done:{},     /* passage index -> {accuracy, correct, reached, total, qRight, qTotal, read} */
+  alignment:null, transcript:"", listening:false, readSize:1.5,
+  questions:[], qIdx:0, qRight:0, checked:false
+};
+var pending={ title:"", text:"", source:"" };
+
+function setStatus(el, msg, kind){
+  el.className="status"+(msg?" show "+(kind||"work"):"");
+  el.textContent=msg||"";
+}
+function wordCount(text){ return text.split(/\s+/).filter(function(w){ return normalizeWord(w); }).length; }
+function cleanText(t){
+  return String(t||"").replace(/\r\n?/g,"\n").replace(/ /g," ")
+    .replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+
+/* ------------------------- setup ------------------------- */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t===tab?"true":"false"); });
+    ["paste","file","link","resume"].forEach(function(name){
+      $("tab-"+name).classList.toggle("hidden", name!==tab.dataset.tab);
+    });
+    setStatus($("setupStatus"),"");
+  });
+});
+$("lengthSeg").addEventListener("click", function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  state.targetWords=Number(b.dataset.words);
+  this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+  if(pending.text) showPreview();
+});
+function setPending(title, text, source){
+  pending={ title:(title||"Untitled reading").trim()||"Untitled reading", text:cleanText(text), source:source||"" };
+  if(wordCount(pending.text)<25){
+    setStatus($("setupStatus"),"That text is very short — add at least a few sentences so there is something to read and ask about.","err");
+    $("preview").classList.remove("show"); return;
+  }
+  setStatus($("setupStatus"),"");
+  showPreview();
+}
+function showPreview(){
+  var passages=buildPassages(pending.text, state.targetWords);
+  $("previewTitle").textContent=pending.title;
+  var mins=Math.max(1, Math.round(wordCount(pending.text)/110));
+  $("previewMeta").innerHTML =
+    '<span class="chip">'+wordCount(pending.text).toLocaleString()+' words</span>'+
+    '<span class="chip">'+passages.length+(passages.length===1?" passage":" passages")+'</span>'+
+    '<span class="chip">about '+mins+' min of reading aloud</span>'+
+    (pending.source?'<span class="chip">'+esc(pending.source)+'</span>':"");
+  var first=pending.text.replace(/\s+/g," ").slice(0,260);
+  $("previewFirst").textContent="“"+first+(pending.text.length>260?"…”":"”");
+  $("preview").classList.add("show");
+}
+var pasteTimer=null;
+function pasteChanged(){
+  clearTimeout(pasteTimer);
+  pasteTimer=setTimeout(function(){
+    var t=$("pasteText").value;
+    if(wordCount(t)>=25) setPending($("pasteTitle").value||"My reading", t, "pasted text");
+    else $("preview").classList.remove("show");
+  },350);
+}
+$("pasteText").addEventListener("input", pasteChanged);
+$("pasteTitle").addEventListener("input", pasteChanged);
+$("clearBtn").addEventListener("click", function(){
+  pending={title:"",text:"",source:""}; $("preview").classList.remove("show"); setStatus($("setupStatus"),"");
+});
+
+/* --- lazy library loading (PDF / DOCX readers) --- */
+var loadedScripts={};
+function loadScript(src){
+  if(loadedScripts[src]) return loadedScripts[src];
+  loadedScripts[src]=new Promise(function(resolve,reject){
+    var s=document.createElement("script"); s.src=src;
+    s.onload=resolve; s.onerror=function(){ reject(new Error("library")); };
+    document.head.appendChild(s);
+  });
+  return loadedScripts[src];
+}
+function readPdf(file){
+  return loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    return file.arrayBuffer();
+  }).then(function(buf){ return window.pdfjsLib.getDocument({data:buf}).promise; })
+  .then(function(pdf){
+    var pages=[], chain=Promise.resolve();
+    for(var p=1;p<=pdf.numPages;p++)(function(pageNo){
+      chain=chain.then(function(){ return pdf.getPage(pageNo); })
+        .then(function(page){ return page.getTextContent(); })
+        .then(function(tc){
+          var lines=[], line="";
+          tc.items.forEach(function(item){
+            line+=item.str+(item.str&&!/\s$/.test(item.str)?" ":"");
+            if(item.hasEOL){ lines.push(line.trim()); line=""; }
+          });
+          if(line.trim()) lines.push(line.trim());
+          /* Re-join wrapped lines; a short line usually ends a paragraph. */
+          var paras=[], cur="";
+          lines.filter(Boolean).forEach(function(l){
+            cur = cur ? cur.replace(/-$/,"") + (/-$/.test(cur)?"":" ") + l : l;
+            if(l.length<55 && /[.!?…]["'”’)]?$/.test(l)){ paras.push(cur); cur=""; }
+          });
+          if(cur) paras.push(cur);
+          pages.push(paras.join("\n\n"));
+          setStatus($("setupStatus"),"Reading the PDF… page "+pageNo+" of "+pdf.numPages,"work");
+        });
+    })(p);
+    return chain.then(function(){ return pages.join("\n\n"); });
+  });
+}
+function readDocx(file){
+  return loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js")
+    .then(function(){ return file.arrayBuffer(); })
+    .then(function(buf){ return window.mammoth.extractRawText({arrayBuffer:buf}); })
+    .then(function(r){ return r.value; });
+}
+function handleFile(file){
+  if(!file) return;
+  var name=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+  var ext=(file.name.split(".").pop()||"").toLowerCase();
+  setStatus($("setupStatus"),"Opening "+file.name+"…","work");
+  var work;
+  if(ext==="pdf") work=readPdf(file);
+  else if(ext==="docx") work=readDocx(file);
+  else if(ext==="txt"||ext==="md"||file.type.indexOf("text")===0) work=file.text();
+  else if(ext==="json"){ importSessionFile(file); return; }
+  else { setStatus($("setupStatus"),"That file type isn't supported. Use a PDF, DOCX, or TXT file — or paste the text.","err"); return; }
+  work.then(function(text){
+    if(wordCount(cleanText(text))<25){
+      setStatus($("setupStatus"),"No readable text was found in that file. If it is a scanned PDF made of page photos, the words aren't stored as text — try an e-book version, or paste the text.","err");
+      return;
+    }
+    setPending(name||"My reading", text, file.name);
+    setStatus($("setupStatus"),"Got it — "+file.name+" is ready below.","ok");
+  }).catch(function(){
+    setStatus($("setupStatus"),"That file couldn't be opened here. Check your internet connection (the file reader loads once), or paste the text instead.","err");
+  });
+}
+$("dropZone").addEventListener("click", function(){ $("fileInput").click(); });
+$("dropZone").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("fileInput").click(); } });
+$("fileInput").addEventListener("change", function(){ handleFile(this.files[0]); this.value=""; });
+["dragover","dragleave","drop"].forEach(function(ev){
+  $("dropZone").addEventListener(ev, function(e){
+    e.preventDefault();
+    $("dropZone").classList.toggle("over", ev==="dragover");
+    if(ev==="drop"&&e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+});
+
+/* --- web page link --- */
+function htmlToText(html){
+  var doc=new DOMParser().parseFromString(html,"text/html");
+  var title=(doc.querySelector("title")||{}).textContent||"";
+  doc.querySelectorAll("script,style,nav,header,footer,aside,form,button,select,textarea,svg,iframe,noscript").forEach(function(n){ n.remove(); });
+  var root=doc.querySelector("article")||doc.querySelector("main")||doc.body;
+  var blocks=[];
+  root.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,pre").forEach(function(n){
+    var t=n.textContent.replace(/\s+/g," ").trim();
+    if(t.length>=(/^H/.test(n.tagName)?3:40)) blocks.push(t);
+  });
+  var text=blocks.length?blocks.join("\n\n"):root.textContent;
+  return { title:title.replace(/\s+/g," ").trim(), text:text };
+}
+$("fetchBtn").addEventListener("click", function(){
+  var url=$("linkUrl").value.trim();
+  if(!/^https?:\/\//i.test(url)){ setStatus($("setupStatus"),"Paste the full web address, starting with https://","err"); return; }
+  setStatus($("setupStatus"),"Fetching that page…","work");
+  this.disabled=true;
+  var btn=this;
+  var attempts=[url,
+    "https://api.allorigins.win/raw?url="+encodeURIComponent(url),
+    "https://corsproxy.io/?url="+encodeURIComponent(url)];
+  function tryNext(i){
+    if(i>=attempts.length){
+      btn.disabled=false;
+      setStatus($("setupStatus"),"That site wouldn't let this page read it — many sites block this. Open the page yourself, copy the chapter, and use Paste text. Project Gutenberg books usually work.","err");
+      return;
+    }
+    fetch(attempts[i]).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(body){
+      btn.disabled=false;
+      var isHtml=/<html|<!doctype|<body|<p[\s>]/i.test(body.slice(0,4000));
+      var parsed=isHtml?htmlToText(body):{title:"",text:body};
+      if(wordCount(cleanText(parsed.text))<50){
+        setStatus($("setupStatus"),"The page loaded, but there wasn't much readable text on it — it may need a login, or the story may be behind buttons. Copying and pasting the chapter will work.","err");
+        return;
+      }
+      var host=""; try{ host=new URL(url).hostname; }catch(e){}
+      setPending(parsed.title||"Web reading", parsed.text, host);
+      setStatus($("setupStatus"),"Got it — the text is ready below. Menus and page clutter may sneak in at the very start or end; use the passage menu to jump to the chapter.","ok");
+    })
+    .catch(function(){ tryNext(i+1); });
+  }
+  tryNext(0);
+});
+
+/* --- sample --- */
+var SAMPLE_TITLE="The Lighthouse Keeper's Daughter (sample)";
+var SAMPLE=[
+"On the last evening of October, Mara climbed the narrow staircase of the lighthouse with a lantern in one hand and her father's notebook in the other. The wind had been gathering all afternoon, rattling the shutters and pushing enormous waves against the rocks below. Her father was supposed to return from the mainland before dark, but the harbor was empty, and the horizon had disappeared behind a curtain of rain.",
+"Mara was eleven years old, and she had lived beside the lighthouse for her entire life. She knew that the great lamp had to be lit before sunset, no matter what the weather was doing. Ships depended on its steady, rotating beam to navigate safely past the dangerous reef. Without that light, a captain might mistake the channel and drive his vessel directly onto the hidden stones.",
+"The notebook contained her father's careful instructions, written in small, precise handwriting. First, she had to inspect the glass panels and wipe away the salt that the ocean spray had deposited there. Then she needed to fill the reservoir with oil, trim the wick so that it would burn evenly, and wind the heavy clockwork mechanism that turned the lens. Each task was familiar, but she had never performed them alone during an actual storm.",
+"Halfway through her preparations, Mara discovered a serious problem. The brass key that wound the clockwork was missing from its hook beside the door. She searched the shelves, the drawers, and even the pockets of her father's enormous coat, but the key had vanished. Without it, the lens would remain motionless, and a motionless light could confuse the ships instead of guiding them.",
+"Mara forced herself to breathe slowly and think like an engineer rather than panic like a child. The mechanism was old, but it was not complicated: a heavy weight descended through the center of the tower, and its gradual fall turned a series of gears. If she could raise the weight by hand, using the rope and the pulley her father kept for repairs, the gears would do the rest of the work themselves.",
+"It took her nearly an hour, and her arms trembled with exhaustion, but eventually the weight reached the top of the shaft. She lit the wick, adjusted the flame until it glowed a brilliant, steady gold, and released the brake. The enormous lens began to rotate with a soft, rhythmic clicking, sweeping its beam across the furious water exactly as it was supposed to.",
+"Near midnight, Mara spotted something she had not expected: the lights of a fishing boat, much too close to the reef, struggling against the current. She watched through the rain-streaked glass as the boat hesitated, turned, and finally followed the safe channel that her light revealed. When it reached the calm water of the harbor, she realized that her hands were shaking, and that she had been holding her breath.",
+"Her father returned at dawn, soaked and apologetic, having been delayed by the storm on the mainland. He found Mara asleep beside the lamp, the notebook open on her lap, and the light still turning faithfully above her. He did not wake her immediately. Instead, he stood for a long moment, looking at the calm sea and at his daughter, and understood that the lighthouse had two keepers now."
+].join("\n\n");
+$("sampleBtn").addEventListener("click", function(){
+  setPending(SAMPLE_TITLE, SAMPLE, "sample story");
+  $("preview").scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+/* mic note */
+(function(){
+  if(recognitionCtor()&&micPolicyBlocked()){
+    $("micDot").classList.add("no");
+    $("micNote").innerHTML="<span><b>Listening cannot work in this view.</b> This page is being shown inside a viewer that does not pass microphone access through, even when Chrome shows the microphone as allowed. Open the page at its own web address in Chrome for the word-by-word check \u2014 tapping words, pronunciation, meanings, and questions all work here.</span>";
+  } else if(recognitionCtor()){
+    $("micNote").innerHTML="<span><b>Microphone listening is available in this browser.</b> Chrome will ask for permission the first time you press the listening button \u2014 choose Allow. A quiet room and a headset microphone give the fairest check. On a new computer, run the test below first; it takes five seconds and says exactly what is wrong if anything is.</span>";
+  } else {
+    $("micDot").classList.add("no");
+    $("micNote").innerHTML="<span><b>This browser can't listen to reading.</b> Live word-by-word checking needs Chrome on a computer or Android phone. Everything else — tapping words for pronunciation and meaning, tricky words, and questions — still works here.</span>";
+  }
+})();
+
+$("micTestBtn").addEventListener("click", function(){
+  var out=$("micTestStatus"), Ctor=recognitionCtor();
+  if(!Ctor){ setStatus(out,"This browser has no speech recognition. Open the page in Chrome on a computer or Android phone.","err"); return; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  setStatus(out,"Asking Chrome for the microphone\u2026 if a permission prompt appears, choose Allow.","work");
+  ensureMicAccess().then(function(problem){
+    if(problem){ setStatus(out,problem,"err"); return; }
+    setStatus(out,"Microphone open. Now say out loud: \u201CThe quick brown fox jumps over the lazy dog.\u201D","work");
+    var rec=new Ctor(), settled=false;
+    rec.lang="en-US"; rec.continuous=false; rec.interimResults=true;
+    function done(msg,kind){ if(!settled){ settled=true; clearTimeout(timer); try{rec.abort();}catch(e){} setStatus(out,msg,kind); } }
+    var timer=setTimeout(function(){ done("The microphone opened, but Chrome heard no words in ten seconds. Check the right microphone is selected in the sound settings, unmute the headset, move closer, and test again.","err"); },10000);
+    rec.onresult=function(e){
+      var heard="";
+      for(var i=0;i<e.results.length;i++) if(e.results[i][0]) heard+=e.results[i][0].transcript;
+      if(heard.trim().split(/\s+/).length>=3) done("It works. Chrome heard: \u201C"+heard.trim()+"\u201D \u2014 reading aloud will be checked word by word on this computer.","ok");
+    };
+    rec.onerror=function(e){
+      if(e.error==="no-speech"||e.error==="aborted") return;
+      done(micErrorMessage(e.error)+" (Chrome's code: "+e.error+".)","err");
+    };
+    try{ rec.start(); }catch(e){ done("Chrome's speech recognition would not start. Reload the page and test once more.","err"); }
+  });
+});
+
+/* ------------------------- reader ------------------------- */
+$("startBtn").addEventListener("click", function(){
+  if(!pending.text) return;
+  state.title=pending.title; state.text=pending.text;
+  state.passages=buildPassages(pending.text, state.targetWords);
+  state.idx=0; state.notebook={}; state.done={};
+  openReader();
+});
+function openReader(){
+  $("setupView").classList.add("hidden");
+  $("readerView").classList.remove("hidden");
+  $("bookTitle").textContent=state.title;
+  var sel=$("passageSelect"); sel.innerHTML="";
+  state.passages.forEach(function(p,i){
+    var o=document.createElement("option"); o.value=i;
+    o.textContent="Passage "+(i+1)+" — "+p.text.replace(/\s+/g," ").slice(0,64)+"…";
+    sel.appendChild(o);
+  });
+  showPassage(state.idx);
+  window.scrollTo(0,0);
+}
+$("newBookBtn").addEventListener("click", function(){
+  resetListener();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  $("readerView").classList.add("hidden");
+  $("setupView").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+function currentPassage(){ return state.passages[state.idx]; }
+function showPassage(i){
+  state.idx=Math.max(0, Math.min(i, state.passages.length-1));
+  resetListener();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  state.transcript=""; state.alignment=null; state.checked=false; state.questions=[]; state.qIdx=0; state.qRight=0;
+  ["resultsPanel","quizPanel","summaryPanel"].forEach(function(id){ $(id).classList.remove("show"); $(id).innerHTML=""; });
+  $("readControls").classList.remove("hidden");
+  $("heardBox").classList.remove("show");
+  setStatus($("readerStatus"),"");
+  var p=currentPassage();
+  $("passageLabel").textContent="Passage "+(state.idx+1)+" of "+state.passages.length+" · "+p.wordCount+" words";
+  $("progressBar").style.width=Math.round(((state.idx+1)/state.passages.length)*100)+"%";
+  var doneCount=Object.keys(state.done).length;
+  $("doneLabel").textContent=doneCount?doneCount+" finished":"";
+  $("passageSelect").value=state.idx;
+  $("prevBtn").disabled=state.idx===0;
+  $("nextBtn").disabled=state.idx===state.passages.length-1;
+  updateNotebookCount();
+  renderReading();
+  renderMicButton();
+}
+function renderReading(){
+  var p=currentPassage();
+  var statusByToken={};
+  if(state.alignment) p.wordIdx.forEach(function(ti,k){ statusByToken[ti]=state.alignment[k]; });
+  var currentToken=-1;
+  if(state.alignment){
+    for(var k=0;k<state.alignment.length;k++) if(state.alignment[k].status==="pending"){ currentToken=p.wordIdx[k]; break; }
+  }
+  var paras={};
+  p.tokens.forEach(function(t,i){ (paras[t.para]=paras[t.para]||[]).push(i); });
+  $("readingText").style.setProperty("--read-size", state.readSize+"rem");
+  $("readingText").innerHTML=Object.keys(paras).sort(function(a,b){return a-b;}).map(function(para){
+    return "<p>"+paras[para].map(function(i){
+      var t=p.tokens[i];
+      if(!t.norm) return esc(t.raw);
+      var st=statusByToken[i];
+      var cls="w"+(st&&st.status!=="pending"?" "+st.status:"")+(i===currentToken&&state.listening?" current":"");
+      var title=st&&st.status==="misread"&&st.heard?' title="Heard: '+esc(st.heard)+'"':"";
+      return '<button type="button" class="'+cls+'" data-token="'+i+'"'+title+">"+esc(t.raw)+"</button>";
+    }).join(" ")+"</p>";
+  }).join("");
+}
+$("readingText").addEventListener("click", function(e){
+  var b=e.target.closest(".w"); if(!b) return;
+  var t=currentPassage().tokens[Number(b.dataset.token)];
+  openWordSheet(displayWord(t.raw), t.sentence);
+});
+$("prevBtn").addEventListener("click", function(){ showPassage(state.idx-1); window.scrollTo(0,0); });
+$("nextBtn").addEventListener("click", function(){ showPassage(state.idx+1); window.scrollTo(0,0); });
+$("passageSelect").addEventListener("change", function(){ showPassage(Number(this.value)); });
+$("fontUp").addEventListener("click", function(){ state.readSize=Math.min(2.1, state.readSize+0.15); renderReading(); });
+$("fontDown").addEventListener("click", function(){ state.readSize=Math.max(1.1, state.readSize-0.15); renderReading(); });
+$("hearBtn").addEventListener("click", function(){
+  if(state.listening) stopListening();
+  speak(currentPassage().text, 0.94);
+});
+
+var MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+function renderMicButton(){
+  var b=$("micBtn");
+  if(!recognitionCtor()){
+    b.innerHTML=MIC_SVG+"Microphone needs Chrome";
+    b.classList.remove("listening");
+    return;
+  }
+  b.classList.toggle("listening", state.listening);
+  b.innerHTML=MIC_SVG+(state.listening?"Listening… tap to pause":(state.transcript?"Keep reading":"Start listening — read out loud"));
+}
+listener.onState=function(on){ state.listening=on; renderMicButton(); if(!on) renderReading(); };
+listener.onError=function(msg){ setStatus($("readerStatus"), msg, "err"); };
+var alignTimer=null;
+listener.onUpdate=function(transcript){
+  state.transcript=transcript;
+  if(transcript){
+    $("heardBox").classList.add("show");
+    $("heardText").textContent=transcript.length>220?"…"+transcript.slice(-220):transcript;
+  }
+  clearTimeout(alignTimer);
+  alignTimer=setTimeout(function(){
+    var p=currentPassage(); if(!p) return;
+    var targets=p.wordIdx.map(function(i){ return p.tokens[i].norm; });
+    var heard=transcript.split(/\s+/).map(normalizeWord).filter(Boolean);
+    state.alignment=alignReading(targets, heard);
+    renderReading();
+  },120);
+};
+$("micBtn").addEventListener("click", function(){
+  if(!recognitionCtor()){
+    setStatus($("readerStatus"),"This browser can't listen. Open this page in Chrome on the kids' computer for the microphone check — or read aloud anyway, tap the hard words, and take the questions.","err");
+    return;
+  }
+  setStatus($("readerStatus"),"");
+  if(state.listening) stopListening();
+  else startListening();
+});
+
+/* ------------------------- checking a passage ------------------------- */
+function addTricky(word, sentence){
+  var key=normalizeWord(word);
+  if(!key) return;
+  if(!state.notebook[key]) state.notebook[key]={ word:displayWord(word), sentence:sentence||"", misses:0, mastered:false };
+  state.notebook[key].misses++;
+  if(sentence&&!state.notebook[key].sentence) state.notebook[key].sentence=sentence;
+  updateNotebookCount();
+}
+function updateNotebookCount(){
+  var n=Object.keys(state.notebook).filter(function(k){ return !state.notebook[k].mastered; }).length;
+  $("notebookCount").textContent=n?"("+n+")":"";
+}
+$("finishBtn").addEventListener("click", function(){
+  stopListening();
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  var p=currentPassage();
+  var heard=state.transcript.split(/\s+/).map(normalizeWord).filter(Boolean);
+  if(heard.length>=4){
+    state.alignment=alignReading(p.wordIdx.map(function(i){ return p.tokens[i].norm; }), heard);
+    renderReading();
+    showResults();
+  } else {
+    showNoMicResults();
+  }
+  $("resultsPanel").scrollIntoView({behavior:"smooth", block:"start"});
+});
+function passageTrickyWords(){
+  var p=currentPassage(), out=[], seen={};
+  if(!state.alignment) return out;
+  p.wordIdx.forEach(function(ti,k){
+    var a=state.alignment[k], t=p.tokens[ti];
+    if(a.status==="correct"||a.status==="pending") return;
+    if(STOP[t.norm]&&a.status==="skipped") return;
+    if(t.norm.length<3) return;
+    if(seen[t.norm]) return; seen[t.norm]=1;
+    out.push({ word:displayWord(t.raw), norm:t.norm, status:a.status, heard:a.heard, sentence:t.sentence });
+  });
+  return out;
+}
+function trickyRowHtml(w, i){
+  var why = w.status==="misread" ? ("the microphone heard “"+esc(w.heard||"?")+"”")
+          : w.status==="skipped" ? "this word was skipped"
+          : w.status==="close" ? "close — worth one careful try"
+          : "marked as tricky";
+  return '<div class="tricky" data-tricky="'+i+'">'+
+    '<span class="word">'+esc(w.word)+'</span><span class="why">'+why+'</span>'+
+    '<button class="btn btn-teal btn-small" data-act="hear">Hear it</button>'+
+    '<button class="btn btn-ghost btn-small" data-act="slow">Slowly</button>'+
+    '<button class="btn btn-ghost btn-small" data-act="meaning">Meaning</button>'+
+    (recognitionCtor()?'<button class="btn btn-primary btn-small" data-act="say">Now you say it</button>':"")+
+    '<span class="verdict"></span></div>';
+}
+function wireTrickyRows(container, words){
+  container.querySelectorAll(".tricky").forEach(function(row){
+    var w=words[Number(row.dataset.tricky)];
+    row.addEventListener("click", function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      var verdict=row.querySelector(".verdict");
+      if(b.dataset.act==="hear") speakWord(w.word,false);
+      else if(b.dataset.act==="slow") speakWord(w.word,true);
+      else if(b.dataset.act==="meaning") openWordSheet(w.word, w.sentence);
+      else if(b.dataset.act==="say"){
+        b.disabled=true; b.textContent="Listening…";
+        verdict.className="verdict"; verdict.textContent="Say “"+w.word+"” clearly, on its own.";
+        checkSpokenWord(w.word).then(function(r){
+          b.disabled=false; b.textContent="Now you say it";
+          if(r.result==="right"){
+            verdict.className="verdict good";
+            verdict.textContent="That's it — exactly right. It stays in your tricky words until it feels easy.";
+            if(state.notebook[w.norm]) state.notebook[w.norm].saidRight=(state.notebook[w.norm].saidRight||0)+1;
+          } else if(r.result==="close"){
+            verdict.className="verdict try";
+            verdict.textContent="Very close — the microphone heard “"+r.heard+"”. Hear it slowly once, watch the middle of the word, and try again.";
+          } else if(r.result==="wrong"){
+            verdict.className="verdict try";
+            verdict.textContent="The microphone heard “"+(r.heard||"something else")+"”. Listen to it slowly, say it in pieces, then try the whole word.";
+            speakWord(w.word,true);
+          } else { verdict.className="verdict try"; verdict.textContent=r.heard; }
+        });
+      }
+    });
+  });
+}
+function showResults(){
+  var p=currentPassage(), a=state.alignment;
+  var counts={correct:0,close:0,misread:0,skipped:0,pending:0};
+  a.forEach(function(x){ counts[x.status]++; });
+  var reached=p.wordCount-counts.pending;
+  var accuracy=reached?Math.round((counts.correct+counts.close*0.5)/reached*100):0;
+  state.checked=true;
+  state.done[state.idx]=Object.assign({}, state.done[state.idx],
+    { accuracy:accuracy, correct:counts.correct, reached:reached, total:p.wordCount, read:true });
+  var tricky=passageTrickyWords();
+  tricky.forEach(function(w){ addTricky(w.word, w.sentence); });
+  var praise = accuracy>=96 ? "Beautiful reading. Almost every word landed exactly."
+    : accuracy>=90 ? "Strong reading. A few words to polish, and they're listed below."
+    : accuracy>=80 ? "Good effort — the tricky words below are exactly where the practice pays off."
+    : "This passage fought back. That's useful: every word below is one you get to own now.";
+  var unfinished = counts.pending>8
+    ? '<p class="hint" style="font-size:.98rem">The last '+counts.pending+' words weren\'t reached yet. You can keep reading from where you stopped, or go on to the questions about the part you read.</p>' : "";
+  $("resultsPanel").innerHTML=
+    '<div class="score-head"><div class="big-score">'+accuracy+'%</div>'+
+    '<div style="flex:1 1 260px"><h2>How that reading went</h2><p style="margin:0;color:var(--dim)">'+praise+'</p></div></div>'+
+    '<div class="counts">'+
+      '<span class="chip">'+counts.correct+' read right</span>'+
+      (counts.close?'<span class="chip">'+counts.close+' close</span>':"")+
+      (counts.misread?'<span class="chip">'+counts.misread+' different word heard</span>':"")+
+      (counts.skipped?'<span class="chip">'+counts.skipped+' skipped</span>':"")+
+    '</div>'+unfinished+
+    '<p class="hint">Honest note: the microphone hears which words were said, not every fine detail of accent — and it sometimes mishears a word that was read perfectly. If a marked word was actually right, say it once below and move on.</p>'+
+    (tricky.length
+      ? '<h3 style="margin-top:18px">Tricky words from this passage</h3><p class="hint" style="margin-top:0">Hear each one said properly, then say it back yourself.</p><div class="tricky-list">'+tricky.map(trickyRowHtml).join("")+'</div>'
+      : '<p style="margin-top:14px"><b>No tricky words at all.</b> On to the questions.</p>')+
+    '<div class="row" style="margin-top:22px">'+
+      '<button class="btn btn-primary" id="toQuizBtn">Answer the questions →</button>'+
+      '<button class="btn btn-ghost" id="againBtn">Read this passage again</button>'+
+    '</div>';
+  $("resultsPanel").classList.add("show");
+  wireTrickyRows($("resultsPanel"), tricky);
+  $("toQuizBtn").addEventListener("click", startQuiz);
+  $("againBtn").addEventListener("click", function(){ var i=state.idx; showPassage(i); window.scrollTo(0,0); });
+  updateDoneLabel();
+}
+function showNoMicResults(){
+  state.checked=true;
+  state.done[state.idx]=Object.assign({}, state.done[state.idx], { read:true, total:currentPassage().wordCount });
+  $("resultsPanel").innerHTML=
+    '<h2>Before the questions</h2>'+
+    '<p style="color:var(--dim)">No microphone reading was recorded for this passage, so there is no word-by-word check this time. One honest minute first: look back at the passage and tap any word you weren\'t sure how to say, or whose meaning you guessed. Hear it, read the meaning, and add it to your tricky words.</p>'+
+    '<div class="row" style="margin-top:18px">'+
+      '<button class="btn btn-primary" id="toQuizBtn">Answer the questions →</button>'+
+      (recognitionCtor()?'<button class="btn btn-ghost" id="micAgainBtn">Read it with the microphone</button>':"")+
+    '</div>';
+  $("resultsPanel").classList.add("show");
+  $("toQuizBtn").addEventListener("click", startQuiz);
+  var m=$("micAgainBtn");
+  if(m) m.addEventListener("click", function(){
+    $("resultsPanel").classList.remove("show");
+    window.scrollTo(0,0); startListening();
+  });
+  updateDoneLabel();
+}
+function updateDoneLabel(){
+  var n=Object.keys(state.done).length;
+  $("doneLabel").textContent=n?n+" finished":"";
+}
+
+/* ------------------------- questions ------------------------- */
+function contentWords(p){
+  var seen={}, out=[];
+  p.wordIdx.forEach(function(ti){
+    var t=p.tokens[ti];
+    if(t.norm.length>=5 && !STOP[t.norm] && !/^\d/.test(t.norm) && !seen[t.norm]){
+      seen[t.norm]=1; out.push({ word:displayWord(t.raw), norm:t.norm, sentence:t.sentence });
+    }
+  });
+  return out;
+}
+function shorten(s, n){ s=String(s).replace(/\s+/g," ").trim(); return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s; }
+
+function buildQuestions(){
+  var p=currentPassage();
+  var missed=passageTrickyWords().filter(function(w){ return w.norm.length>=4 && !STOP[w.norm]; });
+  var hard=contentWords(p).sort(function(a,b){ return b.norm.length-a.norm.length; });
+  /* Prefer words she actually missed, then the longest words in the passage. */
+  var candidates=[], seen={};
+  missed.concat(hard).forEach(function(w){ if(!seen[w.norm]){ seen[w.norm]=1; candidates.push(w); } });
+  candidates=candidates.slice(0,9);
+
+  return Promise.all(candidates.map(function(w){
+    return lookupWord(w.word).then(function(entry){ return { w:w, entry:entry, def:firstDefinition(entry) }; });
+  })).then(function(looked){
+    var questions=[];
+    var withDefs=looked.filter(function(x){ return x.def && x.def.length>=18; });
+    /* 1–2 vocabulary questions, distractors = real definitions of other
+       words from the same passage, so guessing by style doesn't work. */
+    var vocabTargets=withDefs.slice(0,2);
+    vocabTargets.forEach(function(target){
+      var others=shuffle(withDefs.filter(function(x){ return x!==target && x.def!==target.def; })).slice(0,3);
+      if(others.length<3) return;
+      questions.push({
+        kind:"Word meaning",
+        text:"What does “"+target.w.word+"” mean here?",
+        context:"“"+shorten(target.w.sentence,190)+"”",
+        speakWord:target.w.word,
+        choices:shuffle([{t:shorten(target.def,170),right:true}].concat(others.map(function(o){ return {t:shorten(o.def,170)}; }))),
+        explain:"“"+target.w.word+"” means: "+target.def+" The other choices are meanings of different words from this same passage."
+      });
+    });
+
+    /* Missing-word question from a real sentence. */
+    var sentences=p.sentences.filter(function(s){ var n=s.split(/\s+/).length; return n>=8&&n<=34; });
+    if(sentences.length){
+      var pool=shuffle(sentences), made=false;
+      for(var si=0; si<pool.length && !made; si++){
+        var sentence=pool[si];
+        var wordsIn=sentence.split(/\s+/);
+        var options=[];
+        wordsIn.forEach(function(raw,i){
+          var n=normalizeWord(raw);
+          if(i>0 && n.length>=5 && !STOP[n] && !/^\d/.test(n) && displayWord(raw)===displayWord(raw).toLowerCase()) options.push(i);
+        });
+        if(!options.length) continue;
+        var at=options[Math.floor(Math.random()*options.length)];
+        var answer=displayWord(wordsIn[at]);
+        var distractors=shuffle(hard.filter(function(w){ return w.norm!==normalizeWord(answer) && sentence.toLowerCase().indexOf(w.norm)<0; }))
+          .slice(0,3).map(function(w){ return w.word.toLowerCase(); });
+        if(distractors.length<3) continue;
+        var blanked=wordsIn.slice();
+        blanked[at]=wordsIn[at].replace(/[A-Za-z'’]+/,"______");
+        questions.push({
+          kind:"The missing word",
+          text:"Which word belongs in the blank?",
+          context:"“"+blanked.join(" ")+"”",
+          choices:shuffle([{t:answer,right:true}].concat(distractors.map(function(d){ return {t:d}; }))),
+          explain:"The sentence in the book says: “"+sentence+"”"
+        });
+        made=true;
+      }
+    }
+
+    /* What happened first — three real moments, in the book's own order. */
+    var orderable=p.sentences.filter(function(s){ return s.split(/\s+/).length>=6; });
+    if(orderable.length>=3){
+      var picks=uniq([0, Math.floor(orderable.length/2), orderable.length-1]);
+      if(picks.length===3){
+        questions.push({
+          kind:"What happened",
+          text:"Which of these happened first in this passage?",
+          context:"",
+          choices:shuffle(picks.map(function(i,k){ return { t:"“"+shorten(orderable[i],150)+"”", right:k===0 }; })),
+          explain:"The passage opens with: “"+shorten(orderable[0],190)+"” The others come later — reading in order is how the story makes sense."
+        });
+      }
+    }
+
+    /* Which sentence matches the book — one real, the rest quietly altered. */
+    if(questions.length<4 && sentences.length && hard.length>=4){
+      var s2=shuffle(sentences)[0];
+      var ws=s2.split(/\s+/), spots=[];
+      ws.forEach(function(raw,i){ var n=normalizeWord(raw); if(i>0&&n.length>=5&&!STOP[n]) spots.push(i); });
+      if(spots.length){
+        var at2=spots[Math.floor(Math.random()*spots.length)];
+        var original=normalizeWord(ws[at2]);
+        var swaps=shuffle(hard.filter(function(w){ return w.norm!==original && s2.toLowerCase().indexOf(w.norm)<0; })).slice(0,2);
+        if(swaps.length===2){
+          var altered=swaps.map(function(sw){
+            var copy=ws.slice();
+            copy[at2]=ws[at2].replace(/[A-Za-z'’]+/, sw.word.toLowerCase());
+            return { t:"“"+shorten(copy.join(" "),170)+"”" };
+          });
+          questions.push({
+            kind:"Read carefully",
+            text:"Only one of these is exactly what the book says. Which one?",
+            context:"",
+            choices:shuffle([{t:"“"+shorten(s2,170)+"”",right:true}].concat(altered)),
+            explain:"One word was swapped in each of the others. Slow, exact reading is what catches that — the same skill that catches a word you don't know yet."
+          });
+        }
+      }
+    }
+    return questions.slice(0,4);
+  });
+}
+function startQuiz(){
+  var panel=$("quizPanel");
+  panel.innerHTML='<h2>Questions</h2><p style="color:var(--dim)">Building questions from this passage and looking up the hard words…</p>';
+  panel.classList.add("show");
+  panel.scrollIntoView({behavior:"smooth", block:"start"});
+  buildQuestions().then(function(questions){
+    if(!questions.length){
+      panel.innerHTML='<h2>Questions</h2><p style="color:var(--dim)">This passage was too short to build fair questions from. Keep reading — the next one will have some.</p>'+nextButtonsHtml();
+      wireNextButtons(panel); return;
+    }
+    state.questions=questions; state.qIdx=0; state.qRight=0;
+    showQuestion();
+  });
+}
+function showQuestion(){
+  var q=state.questions[state.qIdx], panel=$("quizPanel");
+  panel.innerHTML=
+    '<div class="q-meta">'+esc(q.kind)+' · question '+(state.qIdx+1)+' of '+state.questions.length+'</div>'+
+    '<p class="q-text">'+esc(q.text)+'</p>'+
+    (q.context?'<p class="q-context">'+esc(q.context)+'</p>':"")+
+    (q.speakWord?'<button class="btn btn-ghost btn-small" id="qHear">Hear “'+esc(q.speakWord)+'”</button>':"")+
+    '<div class="choices">'+q.choices.map(function(c,i){
+      return '<button class="choice" data-choice="'+i+'">'+esc(c.t)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="explain" id="qExplain"></div>'+
+    '<div class="row hidden" id="qNextRow" style="margin-top:18px"></div>';
+  var hear=$("qHear");
+  if(hear) hear.addEventListener("click", function(){ speakWord(q.speakWord,false); });
+  panel.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var chosen=q.choices[Number(btn.dataset.choice)];
+      var right=!!chosen.right;
+      if(right) state.qRight++;
+      panel.querySelectorAll(".choice").forEach(function(b,i){
+        b.disabled=true;
+        if(q.choices[i].right) b.classList.add("right");
+        else if(b===btn) b.classList.add("wrong");
+      });
+      var ex=$("qExplain");
+      ex.innerHTML="<b>"+(right?"Exactly right.":"Not that one — here's why.")+"</b> "+esc(q.explain);
+      ex.classList.add("show");
+      var row=$("qNextRow"); row.classList.remove("hidden");
+      var last=state.qIdx===state.questions.length-1;
+      row.innerHTML='<button class="btn btn-primary" id="qNextBtn">'+(last?"See how you did":"Next question →")+'</button>';
+      $("qNextBtn").addEventListener("click", function(){
+        if(last) finishQuiz(); else { state.qIdx++; showQuestion(); panel.scrollIntoView({behavior:"smooth",block:"start"}); }
+      });
+    });
+  });
+}
+function nextButtonsHtml(){
+  var lastPassage=state.idx===state.passages.length-1;
+  return '<div class="row" style="margin-top:20px">'+
+    (lastPassage
+      ? '<button class="btn btn-primary" id="finishBookBtn">Finish the book</button>'
+      : '<button class="btn btn-primary" id="nextPassageBtn">Next passage →</button>')+
+    '<button class="btn btn-ghost" id="saveHereBtn">Download session file</button></div>';
+}
+function wireNextButtons(panel){
+  var n=panel.querySelector("#nextPassageBtn");
+  if(n) n.addEventListener("click", function(){ showPassage(state.idx+1); window.scrollTo(0,0); });
+  var f=panel.querySelector("#finishBookBtn");
+  if(f) f.addEventListener("click", showSummary);
+  var s=panel.querySelector("#saveHereBtn");
+  if(s) s.addEventListener("click", downloadSession);
+}
+function finishQuiz(){
+  var total=state.questions.length, right=state.qRight;
+  state.done[state.idx]=Object.assign({}, state.done[state.idx], { qRight:right, qTotal:total, read:true });
+  updateDoneLabel();
+  var msg = right===total ? "Every question right. You didn't just say the words — you understood them."
+    : right>=total-1 ? "Nearly perfect. The one you missed is worth a second look in the passage."
+    : "Some of those slipped by. That's the point of asking — glance back at the passage before moving on, and the next set will go better.";
+  $("quizPanel").innerHTML=
+    '<div class="score-head"><div class="big-score">'+right+'/'+total+'</div>'+
+    '<div style="flex:1 1 260px"><h2>Passage '+(state.idx+1)+' done</h2><p style="margin:0;color:var(--dim)">'+msg+'</p></div></div>'+
+    nextButtonsHtml();
+  wireNextButtons($("quizPanel"));
+  $("quizPanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function showSummary(){
+  var entries=Object.keys(state.done).map(function(k){ return state.done[k]; });
+  var scored=entries.filter(function(d){ return typeof d.accuracy==="number"; });
+  var avg=scored.length?Math.round(scored.reduce(function(s,d){return s+d.accuracy;},0)/scored.length):null;
+  var qRight=entries.reduce(function(s,d){ return s+(d.qRight||0); },0);
+  var qTotal=entries.reduce(function(s,d){ return s+(d.qTotal||0); },0);
+  var words=Object.keys(state.notebook).map(function(k){ return state.notebook[k]; });
+  $("summaryPanel").innerHTML=
+    '<h2>Book finished — '+esc(state.title)+'</h2>'+
+    '<div class="counts">'+
+      '<span class="chip">'+entries.length+' of '+state.passages.length+' passages read</span>'+
+      (avg!==null?'<span class="chip">'+avg+'% average reading accuracy</span>':"")+
+      (qTotal?'<span class="chip">'+qRight+' of '+qTotal+' questions right</span>':"")+
+      '<span class="chip">'+words.length+' tricky words collected</span>'+
+    '</div>'+
+    (words.length?'<p style="color:var(--dim);margin-top:12px">The words that fought back: <b style="color:var(--text)">'+esc(words.map(function(w){return w.word;}).join(", "))+'</b>. Practice them in Tricky words, and download the session file so they carry into the next book.</p>':"")+
+    '<div class="row" style="margin-top:18px">'+
+      '<button class="btn btn-primary" id="sumNotebook">Practice tricky words</button>'+
+      '<button class="btn btn-ghost" id="sumSave">Download session file</button>'+
+      '<button class="btn btn-ghost" id="sumNew">Read something new</button></div>';
+  $("summaryPanel").classList.add("show");
+  $("summaryPanel").scrollIntoView({behavior:"smooth", block:"start"});
+  $("sumNotebook").addEventListener("click", openNotebook);
+  $("sumSave").addEventListener("click", downloadSession);
+  $("sumNew").addEventListener("click", function(){ $("newBookBtn").click(); });
+}
+
+/* ------------------------- word sheet ------------------------- */
+function openWordSheet(word, sentence){
+  var sheet=$("wordSheet");
+  var key=normalizeWord(word);
+  var inNotebook=!!state.notebook[key];
+  sheet.innerHTML=
+    '<button class="icon-btn close-x" id="wordClose" aria-label="Close">✕</button>'+
+    '<div class="word-big">'+esc(word)+'</div>'+
+    '<div class="phonetic" id="wordPhonetic">looking it up…</div>'+
+    '<div class="row" style="margin-top:16px">'+
+      '<button class="btn btn-teal btn-small" id="wHear">Hear it</button>'+
+      '<button class="btn btn-ghost btn-small" id="wSlow">Slowly</button>'+
+      (recognitionCtor()?'<button class="btn btn-primary btn-small" id="wSay">Now you say it</button>':"")+
+      '<button class="btn btn-ghost btn-small" id="wAdd">'+(inNotebook?"In your tricky words ✓":"Add to tricky words")+'</button>'+
+    '</div>'+
+    '<p class="verdict" id="wVerdict" style="margin-top:12px;font-weight:900"></p>'+
+    '<div id="wordDefs"></div>'+
+    (sentence?'<div class="inbook">In your book: “'+esc(sentence)+'”</div>':"");
+  $("wordOverlay").classList.add("show");
+  speakWord(word,false);
+  $("wordClose").addEventListener("click", closeWordSheet);
+  $("wHear").addEventListener("click", function(){ speakWord(word,false); });
+  $("wSlow").addEventListener("click", function(){ speakWord(word,true); });
+  $("wAdd").addEventListener("click", function(){
+    if(!state.notebook[key]) addTricky(word, sentence);
+    this.textContent="In your tricky words ✓";
+  });
+  var say=$("wSay");
+  if(say) say.addEventListener("click", function(){
+    say.disabled=true; say.textContent="Listening…";
+    var v=$("wVerdict"); v.className="verdict"; v.textContent="Say “"+word+"” clearly, on its own.";
+    checkSpokenWord(word).then(function(r){
+      say.disabled=false; say.textContent="Now you say it";
+      if(r.result==="right"){ v.className="verdict good"; v.textContent="Exactly right."; }
+      else if(r.result==="close"){ v.className="verdict try"; v.textContent="Very close — heard “"+r.heard+"”. Hear it slowly and try once more."; }
+      else if(r.result==="wrong"){ v.className="verdict try"; v.textContent="Heard “"+(r.heard||"something else")+"”. Listen slowly, say it in pieces, then the whole word."; speakWord(word,true); }
+      else { v.className="verdict try"; v.textContent=r.heard; }
+    });
+  });
+  lookupWord(word).then(function(entry){
+    if(!$("wordOverlay").classList.contains("show")) return;
+    var ph=$("wordPhonetic"), defs=$("wordDefs");
+    if(!entry){
+      ph.textContent="";
+      defs.innerHTML='<p style="color:var(--dim);margin-top:14px">The dictionary doesn\'t have this one — names of people and places often aren\'t in it, and invented words never are. You can still hear how it\'s said, and the sentence below usually gives the meaning away.</p>';
+      return;
+    }
+    ph.textContent=(entry.phonetic?entry.phonetic+"  ·  ":"")+(entry.word!==key?"from “"+entry.word+"”":"");
+    defs.innerHTML=entry.meanings.map(function(m){
+      return '<div class="def"><span class="pos">'+esc(m.pos)+'</span><ol>'+
+        m.defs.map(function(d){
+          return "<li>"+esc(d.definition)+(d.example?' <span class="ex">“'+esc(d.example)+'”</span>':"")+"</li>";
+        }).join("")+"</ol></div>";
+    }).join("");
+  });
+}
+function closeWordSheet(){ $("wordOverlay").classList.remove("show"); }
+$("wordOverlay").addEventListener("click", function(e){ if(e.target===this) closeWordSheet(); });
+$("notebookOverlay").addEventListener("click", function(e){ if(e.target===this) this.classList.remove("show"); });
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape"){ closeWordSheet(); $("notebookOverlay").classList.remove("show"); }
+});
+
+/* ------------------------- notebook ------------------------- */
+function openNotebook(){
+  var keys=Object.keys(state.notebook).sort(function(a,b){
+    return (state.notebook[a].mastered-state.notebook[b].mastered) || (state.notebook[b].misses-state.notebook[a].misses);
+  });
+  var sheet=$("notebookSheet");
+  sheet.innerHTML=
+    '<button class="icon-btn close-x" id="nbClose" aria-label="Close">✕</button>'+
+    '<h2>Tricky words</h2>'+
+    '<p style="color:var(--dim)">Every word that was misread, skipped, or marked by hand. Hear it, say it back, and retire it when it feels easy.</p>'+
+    (keys.length ? keys.map(function(k){
+        var w=state.notebook[k];
+        return '<div class="notebook-word" data-key="'+esc(k)+'"'+(w.mastered?' style="opacity:.55"':"")+'>'+
+          '<span class="word">'+esc(w.word)+'<span class="small">'+
+            (w.mastered?"mastered":("caught "+w.misses+(w.misses===1?" time":" times")+(w.saidRight?" · said right "+w.saidRight+"×":"")))+
+          '</span></span>'+
+          '<button class="btn btn-teal btn-small" data-act="hear">Hear</button>'+
+          '<button class="btn btn-ghost btn-small" data-act="meaning">Meaning</button>'+
+          (recognitionCtor()?'<button class="btn btn-ghost btn-small" data-act="say">Say it</button>':"")+
+          '<button class="btn btn-ghost btn-small" data-act="master">'+(w.mastered?"Bring back":"I know this now")+'</button>'+
+          '<span class="verdict" style="width:100%;font-weight:900;font-size:.92rem"></span></div>';
+      }).join("")
+      : '<p style="margin-top:16px">Nothing here yet. Read a passage out loud — or tap a hard word and add it — and this notebook fills itself.</p>')+
+    (keys.length?'<div class="row" style="margin-top:20px"><button class="btn btn-ghost btn-small" id="nbDownload">Download the word list</button></div>':"");
+  $("notebookOverlay").classList.add("show");
+  $("nbClose").addEventListener("click", function(){ $("notebookOverlay").classList.remove("show"); });
+  sheet.querySelectorAll(".notebook-word").forEach(function(row){
+    var w=state.notebook[row.dataset.key];
+    row.addEventListener("click", function(e){
+      var b=e.target.closest("button"); if(!b||!w) return;
+      var verdict=row.querySelector(".verdict");
+      if(b.dataset.act==="hear") speakWord(w.word,false);
+      else if(b.dataset.act==="meaning"){ $("notebookOverlay").classList.remove("show"); openWordSheet(w.word, w.sentence); }
+      else if(b.dataset.act==="master"){ w.mastered=!w.mastered; updateNotebookCount(); openNotebook(); }
+      else if(b.dataset.act==="say"){
+        b.disabled=true; b.textContent="Listening…";
+        checkSpokenWord(w.word).then(function(r){
+          b.disabled=false; b.textContent="Say it";
+          if(r.result==="right"){ verdict.className="verdict good"; verdict.textContent="Exactly right."; w.saidRight=(w.saidRight||0)+1; }
+          else if(r.result==="error"){ verdict.className="verdict try"; verdict.textContent=r.heard; }
+          else { verdict.className="verdict try"; verdict.textContent="Heard “"+(r.heard||"something else")+"” — hear it once more, then try again."; speakWord(w.word,true); }
+        });
+      }
+    });
+  });
+  var dl=$("nbDownload");
+  if(dl) dl.addEventListener("click", function(){
+    var lines=["Tricky words — "+state.title,""];
+    keys.forEach(function(k){
+      var w=state.notebook[k];
+      lines.push(w.word+(w.mastered?"  (mastered)":"")+(w.sentence?"\n    “"+w.sentence+"”":""));
+    });
+    downloadFile("tricky-words.txt", lines.join("\n"), "text/plain");
+  });
+}
+$("notebookBtn").addEventListener("click", openNotebook);
+
+/* ------------------------- session file ------------------------- */
+function downloadFile(name, content, type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },600);
+}
+function downloadSession(){
+  var data={
+    app:"readalong-coach", version:1, savedAt:new Date().toISOString(),
+    title:state.title, text:state.text, targetWords:state.targetWords,
+    idx:state.idx, notebook:state.notebook, done:state.done
+  };
+  var safe=(state.title||"reading").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"reading";
+  downloadFile("readalong-"+safe+".json", JSON.stringify(data,null,2), "application/json");
+  setStatus($("readerStatus"),"Session file downloaded. Keep it wherever you like — next time, choose “Resume a session” on the first screen and open it to come back to this exact passage with all your tricky words.","ok");
+}
+$("saveSessionBtn").addEventListener("click", downloadSession);
+$("resumeBtn").addEventListener("click", function(){ $("resumeInput").click(); });
+$("resumeInput").addEventListener("change", function(){ if(this.files[0]) importSessionFile(this.files[0]); this.value=""; });
+function importSessionFile(file){
+  file.text().then(function(raw){
+    var data=JSON.parse(raw);
+    if(!data||data.app!=="readalong-coach"||!data.text) throw new Error("not ours");
+    state.title=data.title||"My reading";
+    state.text=cleanText(data.text);
+    state.targetWords=data.targetWords||130;
+    state.passages=buildPassages(state.text, state.targetWords);
+    state.idx=Math.max(0, Math.min(data.idx||0, state.passages.length-1));
+    state.notebook=data.notebook||{};
+    state.done=data.done||{};
+    document.querySelectorAll("#lengthSeg button").forEach(function(b){
+      b.setAttribute("aria-pressed", Number(b.dataset.words)===state.targetWords?"true":"false");
+    });
+    openReader();
+    setStatus($("readerStatus"),"Welcome back — same book, same passage, tricky words and all.","ok");
+  }).catch(function(){
+    setStatus($("setupStatus"),"That doesn't look like a ReadAlong session file. It should be the .json file downloaded from the reading screen.","err");
+  });
+}
+
+/* app: profiles, library, backup */
+var PROFILES=["Nathalie","Emilie","Guest"];
+var appData={Nathalie:{books:[]},Emilie:{books:[]},Guest:{books:[]}};
+var activeProfile="Nathalie", currentBookId=null, currentOwner=null;
+function uid(){ return "b"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function bookSnapshot(id){ return {id:id,title:state.title,text:state.text,targetWords:state.targetWords,idx:state.idx,notebook:state.notebook,done:state.done,updatedAt:new Date().toISOString()}; }
+function syncCurrentBook(){
+  if(!state.text||!currentOwner||!currentBookId) return;
+  var books=appData[currentOwner].books, i=books.findIndex(function(b){return b.id===currentBookId;});
+  if(i>=0) books[i]=bookSnapshot(currentBookId); else books.unshift(bookSnapshot(currentBookId));
+}
+function registerCurrentBook(){
+  var existing=null;
+  if(currentOwner&&currentBookId) existing=appData[currentOwner].books.find(function(b){return b.id===currentBookId;});
+  if(!existing||existing.text!==state.text||existing.title!==state.title){
+    var match=appData[activeProfile].books.find(function(b){return b.text===state.text&&b.title===state.title;});
+    currentOwner=activeProfile; currentBookId=match?match.id:uid();
+  }
+  syncCurrentBook(); renderLibrary();
+}
+var _openReader=openReader;
+openReader=function(){ registerCurrentBook(); _openReader(); };
+function loadBook(profile,book){
+  syncCurrentBook();
+  activeProfile=profile; currentOwner=profile; currentBookId=book.id;
+  state.title=book.title||"My reading"; state.text=cleanText(book.text);
+  state.targetWords=book.targetWords||130;
+  state.passages=buildPassages(state.text,state.targetWords);
+  state.idx=Math.max(0,Math.min(book.idx||0,state.passages.length-1));
+  state.notebook=book.notebook||{}; state.done=book.done||{};
+  paintProfiles(); _openReader();
+}
+function renderLibrary(){
+  $("libraryTitle").textContent=activeProfile+"’s books";
+  var books=appData[activeProfile].books, el=$("libraryList");
+  if(!books.length){ el.innerHTML='<p class="empty-lib">No books yet. Add one above, or import a backup file.</p>'; return; }
+  el.innerHTML=books.map(function(b){
+    var done=Object.keys(b.done||{}).length, tricky=Object.keys(b.notebook||{}).length;
+    return '<div class="book-row"><span class="bt">'+esc(b.title||"Untitled reading")+
+      '<span class="bm">Passage '+((b.idx||0)+1)+' · '+done+' finished · '+tricky+' tricky word'+(tricky===1?"":"s")+'</span></span>'+
+      '<button class="btn btn-teal btn-small" data-open="'+esc(b.id)+'">Continue reading</button>'+
+      '<button class="btn btn-ghost btn-small" data-del="'+esc(b.id)+'" aria-label="Remove '+esc(b.title||"book")+'">Remove</button></div>';
+  }).join("");
+  el.querySelectorAll("[data-open]").forEach(function(btn){ btn.addEventListener("click",function(){
+    var b=appData[activeProfile].books.find(function(x){return x.id===btn.dataset.open;}); if(b) loadBook(activeProfile,b);
+  });});
+  el.querySelectorAll("[data-del]").forEach(function(btn){ btn.addEventListener("click",function(){
+    appData[activeProfile].books=appData[activeProfile].books.filter(function(x){return x.id!==btn.dataset.del;});
+    if(currentBookId===btn.dataset.del){ currentBookId=null; currentOwner=null; }
+    renderLibrary();
+  });});
+}
+function paintProfiles(){
+  document.querySelectorAll("[data-profile]").forEach(function(c){ c.setAttribute("aria-pressed",c.dataset.profile===activeProfile?"true":"false"); });
+  renderLibrary();
+}
+function setPassageLength(words){
+  state.targetWords=words;
+  document.querySelectorAll("#lengthSeg button").forEach(function(b){ b.setAttribute("aria-pressed",Number(b.dataset.words)===words?"true":"false"); });
+  if(pending.text) showPreview();
+}
+document.querySelectorAll("[data-profile]").forEach(function(c){ c.addEventListener("click",function(){
+  syncCurrentBook(); activeProfile=c.dataset.profile; paintProfiles();
+  setPassageLength(activeProfile==="Emilie"?70:130);
+  setStatus($("setupStatus"),"Reading as "+activeProfile+". Books, tricky words, and scores stay separate for each reader.","ok");
+});});
+$("newBookBtn").addEventListener("click",function(){ syncCurrentBook(); renderLibrary(); });
+$("backupExportBtn").addEventListener("click",function(){
+  syncCurrentBook();
+  var total=PROFILES.reduce(function(n,p){return n+appData[p].books.length;},0);
+  if(!total){ setStatus($("setupStatus"),"Nothing to back up yet — start a book first, then export.","err"); return; }
+  downloadFile("readalong-backup.json",JSON.stringify({app:"readalong-app",version:1,savedAt:new Date().toISOString(),profiles:appData},null,2),"application/json");
+  setStatus($("setupStatus"),"Backup downloaded — "+total+" book"+(total===1?"":"s")+" for all three readers in one file. Keep it in Google Drive and import it on any computer.","ok");
+});
+$("backupImportBtn").addEventListener("click",function(){ $("backupInput").click(); });
+$("backupInput").addEventListener("change",function(){ if(this.files[0]) importBackup(this.files[0]); this.value=""; });
+function importBackup(file){
+  file.text().then(function(raw){
+    var data=JSON.parse(raw);
+    if(data&&data.app==="readalong-app"&&data.profiles){
+      PROFILES.forEach(function(p){ appData[p]={books:Array.isArray(data.profiles[p]&&data.profiles[p].books)?data.profiles[p].books:[]}; });
+      currentBookId=null; currentOwner=null; paintProfiles();
+      var total=PROFILES.reduce(function(n,p){return n+appData[p].books.length;},0);
+      setStatus($("setupStatus"),"Backup restored — "+total+" book"+(total===1?"":"s")+" across Nathalie, Emilie, and Guest. Pick a reader and continue.","ok");
+    } else if(data&&data.app==="readalong-coach"&&data.text){
+      var b={id:uid(),title:data.title||"My reading",text:data.text,targetWords:data.targetWords||130,idx:data.idx||0,notebook:data.notebook||{},done:data.done||{}};
+      appData[activeProfile].books.unshift(b); renderLibrary();
+      setStatus($("setupStatus"),"Session file added to "+activeProfile+"’s books. Tap Continue reading to pick up where she left off.","ok");
+    } else throw new Error("not ours");
+  }).catch(function(){ setStatus($("setupStatus"),"That doesn't look like a ReadAlong backup or session file.","err"); });
+}
+renderLibrary();
+</script>
+</body>
+</html>
